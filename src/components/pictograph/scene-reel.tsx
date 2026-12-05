@@ -70,11 +70,11 @@ export function SceneReel({
               ) : i === 1 ? (
                 <BronzeGlyph char={lesson.char} />
               ) : (
-                <div className="flex aspect-square items-center justify-center rounded-[28px] bg-white">
-                  <span className="font-serif text-7xl text-teal-950 md:text-8xl">{lesson.char}</span>
+                <div className="flex aspect-square items-center justify-center rounded-[40px] border-8 border-[#2A1F14] bg-white">
+                  <span className="font-serif text-7xl text-[#2A1F14] md:text-8xl">{lesson.char}</span>
                 </div>
               )}
-              <p className="bg-teal-900 py-1 text-center text-xs text-amber-100">
+              <p className="bg-[#2A1F14] py-1 text-center text-xs font-black text-[#FFE566]">
                 {i === 0 ? "圖" : i === 1 ? "古" : "今"}
               </p>
             </button>

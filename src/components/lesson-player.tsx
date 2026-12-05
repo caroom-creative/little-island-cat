@@ -9,7 +9,7 @@ import { SplitCard } from "./split-card";
 import { Tianzige } from "./tianzige";
 import { useProgress } from "@/lib/use-progress";
 import { StarsRow } from "./stars-row";
-import { Fox } from "./fox";
+import { IslandCat } from "./mascot";
 
 const STEPS = [
   { id: "morph", label: "象形" },
@@ -81,7 +81,7 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
           />
           {finished ? (
             <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-amber-100 p-5">
-              <Fox className="h-16 w-16" waving />
+              <IslandCat className="h-20 w-20" waving />
               <p className="text-xl font-black text-teal-950">這個字學會了！</p>
               <div className="flex gap-2">
                 <Link

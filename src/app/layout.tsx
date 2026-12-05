@@ -17,7 +17,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "字島 Zi Island",
-  description: "海外小孩用象形卡通學繁體書面語：粵拼、英文、粵語朗讀、米字格寫字。",
+  description: "跟小島貓學繁體書面語：象形卡通、粵拼、英文、粵語朗讀、米字格寫字。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
