@@ -1,0 +1,122 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { CLOSED_WORDS } from "@/data/bingo";
+import { Button } from "@/components/ui/button";
+import { SpeakButton } from "@/components/speak-button";
+import { useProgress } from "@/lib/use-progress";
+
+function shuffle<T>(arr: T[]) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function deal() {
+  const pairs = shuffle(CLOSED_WORDS).slice(0, 8);
+  const tiles = shuffle(pairs.flatMap((w) => [...w.text]));
+  return { pairs, tiles };
+}
+
+export function BingoBoard() {
+  const { winBingo } = useProgress();
+  const [{ pairs, tiles }, setDeal] = useState(deal);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [found, setFound] = useState<string[]>([]);
+  const [claimed, setClaimed] = useState<number[]>([]);
+  const [message, setMessage] = useState("點兩個字，組成一個詞。");
+
+  const map = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const w of pairs) m.set(w.text, w.english);
+    return m;
+  }, [pairs]);
+
+  function tap(i: number) {
+    if (claimed.includes(i)) return;
+    if (picked.includes(i)) {
+      setPicked(picked.filter((x) => x !== i));
+      return;
+    }
+    const next = [...picked, i].slice(-2);
+    setPicked(next);
+    if (next.length < 2) return;
+    const word = tiles[next[0]] + tiles[next[1]];
+    const rev = tiles[next[1]] + tiles[next[0]];
+    const hit = map.has(word) ? word : map.has(rev) ? rev : null;
+    if (hit && !found.includes(hit)) {
+      const nextFound = [...found, hit];
+      setFound(nextFound);
+      setClaimed((c) => [...c, ...next]);
+      setMessage(`連上了「${hit}」！`);
+      setPicked([]);
+      if (nextFound.length === pairs.length) {
+        setMessage("Bingo！全部連上了。");
+        winBingo();
+      }
+    } else {
+      setMessage("這兩個字還不成詞，再試。");
+      window.setTimeout(() => setPicked([]), 500);
+    }
+  }
+
+  const won = found.length === pairs.length;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div>
+        <h1 className="text-3xl font-black text-teal-950">字字雙連</h1>
+        <p className="text-teal-700">Connect two characters that make a word.</p>
+      </div>
+      <p className="text-lg text-teal-900">{message}</p>
+      <div className="grid grid-cols-4 gap-2 md:gap-3">
+        {tiles.map((ch, i) => {
+          const active = picked.includes(i);
+          const taken = claimed.includes(i);
+          return (
+            <button
+              key={`${ch}-${i}`}
+              type="button"
+              onClick={() => tap(i)}
+              className={`aspect-square rounded-3xl font-serif text-4xl md:text-5xl ${
+                taken
+                  ? "bg-emerald-200 text-emerald-900"
+                  : active
+                    ? "bg-amber-300 text-teal-950"
+                    : "bg-white text-teal-950 shadow-sm"
+              }`}
+            >
+              {ch}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {pairs.map((w) => (
+          <span
+            key={w.text}
+            className={`rounded-full px-3 py-1 text-sm ${found.includes(w.text) ? "bg-emerald-200 text-emerald-900" : "bg-white text-teal-800"}`}
+          >
+            {found.includes(w.text) ? w.text : "？？"} · {w.english}
+          </span>
+        ))}
+      </div>
+      {won ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-amber-200 p-4">
+          <p className="font-bold text-teal-950">全部連上了！</p>
+          <SpeakButton text={found.join("，")} />
+          <Button
+            className="h-11 rounded-2xl bg-teal-700 text-white hover:bg-teal-800"
+            onClick={() => {
+              setDeal(deal());
+              setPicked([]);
+              setFound([]);
+              setClaimed([]);
+              setMessage("點兩個字，組成一個詞。");
+            }}
+          >
+            再來一局
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
