@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { CHARACTERS } from "@/data/characters";
 import { LessonPlayer } from "@/components/lesson-player";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CHARACTERS.map((c) => ({ id: c.id }));
 }

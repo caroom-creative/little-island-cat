@@ -3,6 +3,8 @@ import { IslandMap } from "@/components/island-map";
 import { ISLANDS } from "@/data/islands";
 import type { IslandId } from "@/data/types";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return ISLANDS.map((i) => ({ id: i.id }));
 }

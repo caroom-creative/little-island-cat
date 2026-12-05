@@ -36,15 +36,16 @@ export function ParentGate() {
           aria-label="答案"
         />
         {error ? <p className="mt-2 text-center text-rose-600">再試一次。</p> : null}
-        <Button
-          className="mt-4 h-11 w-full rounded-2xl bg-teal-700 text-white hover:bg-teal-800"
+        <button
+          type="button"
+          className="mt-4 h-11 w-full rounded-2xl bg-teal-700 font-medium text-white hover:bg-teal-800"
           onClick={() => {
             if (Number(value) === puzzle.sum) setOpen(true);
             else setError(true);
           }}
         >
           進入
-        </Button>
+        </button>
       </div>
     );
   }

@@ -6,19 +6,32 @@ import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
 import { useProgress } from "@/lib/use-progress";
 
-function shuffle<T>(arr: T[]) {
-  return [...arr].sort(() => Math.random() - 0.5);
+function shuffle<T>(arr: T[], random = Math.random) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function deal() {
-  const pairs = shuffle(CLOSED_WORDS).slice(0, 8);
-  const tiles = shuffle(pairs.flatMap((w) => [...w.text]));
+function deal(random = Math.random) {
+  const pairs = shuffle(CLOSED_WORDS, random).slice(0, 8);
+  const tiles = shuffle(
+    pairs.flatMap((w) => [...w.text]),
+    random,
+  );
   return { pairs, tiles };
 }
 
+const FIRST_DEAL = {
+  pairs: CLOSED_WORDS.slice(0, 8),
+  tiles: CLOSED_WORDS.slice(0, 8).flatMap((w) => [...w.text]),
+};
+
 export function BingoBoard() {
   const { winBingo } = useProgress();
-  const [{ pairs, tiles }, setDeal] = useState(deal);
+  const [{ pairs, tiles }, setDeal] = useState(FIRST_DEAL);
   const [picked, setPicked] = useState<number[]>([]);
   const [found, setFound] = useState<string[]>([]);
   const [claimed, setClaimed] = useState<number[]>([]);

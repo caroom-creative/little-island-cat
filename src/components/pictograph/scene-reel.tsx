@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { CharacterLesson } from "@/data/types";
-import { Button } from "@/components/ui/button";
 import { BronzeGlyph, Pictograph } from "./glyphs";
 import { LifeScene } from "./life-scene";
 import { SpeakButton } from "@/components/speak-button";
@@ -100,9 +99,9 @@ export function SceneReel({
       </div>
 
       <div className="flex flex-wrap justify-between gap-2">
-        <Button
-          variant="outline"
-          className="h-11 rounded-2xl px-4"
+        <button
+          type="button"
+          className="h-11 rounded-2xl border border-teal-200 bg-white px-4 font-medium text-teal-900"
           onClick={() => {
             if (act === "life") {
               setBeat((n) => (n - 1 + lesson.life.length) % lesson.life.length);
@@ -110,9 +109,10 @@ export function SceneReel({
           }}
         >
           上一幕
-        </Button>
-        <Button
-          className="h-11 rounded-2xl bg-teal-700 px-5 text-white hover:bg-teal-800"
+        </button>
+        <button
+          type="button"
+          className="h-11 rounded-2xl bg-teal-700 px-5 font-medium text-white hover:bg-teal-800"
           onClick={() => {
             if (act === "morph") {
               if (rung < 2) setRung((n) => n + 1);
@@ -125,7 +125,7 @@ export function SceneReel({
           }}
         >
           {act === "life" && beat === lesson.life.length - 1 ? "看完了，去認字" : "下一幕"}
-        </Button>
+        </button>
       </div>
     </div>
   );

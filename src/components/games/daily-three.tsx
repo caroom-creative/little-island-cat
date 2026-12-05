@@ -7,7 +7,7 @@ import { useProgress } from "@/lib/use-progress";
 import { Pictograph } from "@/components/pictograph/glyphs";
 import { SpeakButton } from "@/components/speak-button";
 import { StarsRow } from "@/components/stars-row";
-import { isLessonComplete } from "@/lib/progress";
+import { DEFAULT_DAILY, isLessonComplete } from "@/lib/progress";
 
 export function DailyThree() {
   const { state, ensureDaily, completeDaily } = useProgress();
@@ -16,15 +16,13 @@ export function DailyThree() {
     if (!state.daily) ensureDaily();
   }, [state.daily, ensureDaily]);
 
-  if (!state?.daily) {
-    return <p className="text-teal-800">正在準備今日的三個字…</p>;
-  }
+  const daily = state.daily ?? DEFAULT_DAILY;
 
-  const chars = state.daily.charIds
+  const chars = daily.charIds
     .map((id) => CHARACTERS.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
-  const word = COMPOUNDS.find((w) => w.text === state.daily?.wordText) ?? COMPOUNDS[0];
-  const allDone = chars.every((c) => state.daily?.done.includes(c.id)) && state.daily.done.includes(word.text);
+  const word = COMPOUNDS.find((w) => w.text === daily.wordText) ?? COMPOUNDS[0];
+  const allDone = chars.every((c) => daily.done.includes(c.id)) && daily.done.includes(word.text);
 
   return (
     <div className="flex flex-col gap-6">
@@ -35,7 +33,7 @@ export function DailyThree() {
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {chars.map((c) => {
-          const done = state.daily?.done.includes(c.id) || isLessonComplete(state, c.id);
+          const done = daily.done.includes(c.id) || isLessonComplete(state, c.id);
           return (
             <Link
               key={c.id}
@@ -68,7 +66,7 @@ export function DailyThree() {
           className="mt-4 rounded-2xl bg-amber-300 px-4 py-2 font-semibold text-teal-950"
           onClick={() => completeDaily(word.text)}
         >
-          {state.daily.done.includes(word.text) ? "已讀完這個詞" : "我讀完了"}
+          {daily.done.includes(word.text) ? "已讀完這個詞" : "我讀完了"}
         </button>
       </div>
       {allDone ? (

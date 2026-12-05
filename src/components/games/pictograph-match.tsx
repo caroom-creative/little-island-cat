@@ -7,19 +7,26 @@ import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
 import { useProgress } from "@/lib/use-progress";
 
-function pickRound(exclude?: string) {
+function pickRound(exclude?: string, random = Math.random) {
   const pool = CHARACTERS.filter((c) => c.id !== exclude);
-  const answer = pool[Math.floor(Math.random() * pool.length)];
+  const answer = pool[Math.floor(random() * pool.length)];
   const others = CHARACTERS.filter((c) => c.id !== answer.id)
-    .sort(() => Math.random() - 0.5)
+    .sort(() => random() - 0.5)
     .slice(0, 3);
-  const options = [...others, answer].sort(() => Math.random() - 0.5);
+  const options = [...others, answer].sort(() => random() - 0.5);
   return { answer, options };
 }
 
+const FIRST_ROUND = {
+  answer: CHARACTERS.find((c) => c.id === "hau") ?? CHARACTERS[0],
+  options: ["hau", "ri", "seoi", "jan"]
+    .map((id) => CHARACTERS.find((c) => c.id === id)!)
+    .filter(Boolean),
+};
+
 export function PictographMatch() {
   const { mark } = useProgress();
-  const [round, setRound] = useState(() => pickRound());
+  const [round, setRound] = useState(FIRST_ROUND);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
 

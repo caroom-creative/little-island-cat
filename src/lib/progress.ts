@@ -31,6 +31,16 @@ export const EMPTY: ProgressState = {
   bingoWins: 0,
 };
 
+export const DEFAULT_DAILY = {
+  date: "",
+  charIds: ["ri", "jyut", "seoi"],
+  wordText: "日月",
+  done: [] as string[],
+};
+
+let cachedRaw: string | null | undefined;
+let cachedState: ProgressState = EMPTY;
+
 function today() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -48,16 +58,32 @@ export function loadProgress(): ProgressState {
   if (typeof window === "undefined") return EMPTY;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (!raw) return { ...EMPTY };
+    if (raw === cachedRaw) return cachedState;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedState = EMPTY;
+      return cachedState;
+    }
     const parsed = JSON.parse(raw) as ProgressState;
-    return { ...EMPTY, ...parsed, stars: parsed.stars ?? {}, steps: parsed.steps ?? {} };
+    cachedState = {
+      ...EMPTY,
+      ...parsed,
+      stars: parsed.stars ?? {},
+      steps: parsed.steps ?? {},
+    };
+    return cachedState;
   } catch {
-    return { ...EMPTY };
+    cachedRaw = null;
+    cachedState = EMPTY;
+    return cachedState;
   }
 }
 
 export function saveProgress(state: ProgressState) {
-  window.localStorage.setItem(KEY, JSON.stringify(state));
+  const raw = JSON.stringify(state);
+  window.localStorage.setItem(KEY, raw);
+  cachedRaw = raw;
+  cachedState = state;
 }
 
 export function touchStreak(state: ProgressState): ProgressState {
@@ -92,6 +118,8 @@ export function addBingoWin(state: ProgressState): ProgressState {
 
 export function resetProgress() {
   window.localStorage.removeItem(KEY);
+  cachedRaw = null;
+  cachedState = EMPTY;
 }
 
 export function isLessonComplete(state: ProgressState, id: string) {
