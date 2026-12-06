@@ -1,51 +1,66 @@
 "use client";
 
-import { useState } from "react";
 import type { CharacterLesson } from "@/data/types";
+import { lifeCaption, morphCaption } from "@/data/life-captions";
 import { BronzeGlyph, Pictograph } from "./glyphs";
 import { LifeScene } from "./life-scene";
 import { SpeakButton } from "@/components/speak-button";
+import type { ReelAct } from "@/lib/lesson-cursor";
 
 const RUNGS = ["pictograph", "bronze", "modern"] as const;
 
 export function SceneReel({
   lesson,
+  act,
+  rung,
+  beat,
+  onAct,
+  onRung,
+  onBeat,
   onWatched,
 }: {
   lesson: CharacterLesson;
+  act: ReelAct;
+  rung: number;
+  beat: number;
+  onAct: (act: ReelAct) => void;
+  onRung: (rung: number) => void;
+  onBeat: (beat: number) => void;
   onWatched: () => void;
 }) {
-  const [rung, setRung] = useState(0);
-  const [beat, setBeat] = useState(0);
-  const [act, setAct] = useState<"morph" | "life">("morph");
-
   const lastLife = act === "life" && beat === lesson.life.length - 1;
-  const currentBeat = lesson.life[beat];
-  const caption = act === "morph" ? lesson.hint : currentBeat.caption;
-  const captionEn = act === "morph" ? lesson.hintEn : currentBeat.captionEn;
+  const currentBeat = lesson.life[Math.min(beat, lesson.life.length - 1)];
+  const morph = morphCaption(lesson.char, (rung === 1 ? 1 : rung === 2 ? 2 : 0) as 0 | 1 | 2, lesson.hint, lesson.hintEn);
+  const life = lifeCaption(lesson.char, currentBeat.kind, lesson.english);
+  const caption = act === "morph" ? morph.caption : life.caption;
+  const captionEn = act === "morph" ? morph.captionEn : life.captionEn;
+  const hint =
+    act === "life" && lastLife
+      ? "讀完、說完，再按「看完了，去認字」。"
+      : "這一頁不會自己跳。讀完、說完，再按下一幕。";
 
   function goPrev() {
     if (act === "life") {
-      if (beat > 0) setBeat((n) => n - 1);
+      if (beat > 0) onBeat(beat - 1);
       else {
-        setAct("morph");
-        setRung(2);
+        onAct("morph");
+        onRung(2);
       }
       return;
     }
-    setRung((n) => Math.max(0, n - 1));
+    onRung(Math.max(0, rung - 1));
   }
 
   function goNext() {
     if (act === "morph") {
-      if (rung < 2) setRung((n) => n + 1);
+      if (rung < 2) onRung(rung + 1);
       else {
-        setAct("life");
-        setBeat(0);
+        onAct("life");
+        onBeat(0);
       }
       return;
     }
-    if (beat < lesson.life.length - 1) setBeat((n) => n + 1);
+    if (beat < lesson.life.length - 1) onBeat(beat + 1);
     else onWatched();
   }
 
@@ -61,14 +76,18 @@ export function SceneReel({
               key={i}
               type="button"
               aria-label={`第 ${i + 1} 幕`}
-              onClick={() => (act === "morph" ? setRung(i) : setBeat(i))}
-              className={`h-3 w-7 rounded-full border-2 border-[#2A1F14] ${(act === "morph" ? i === rung : i === beat) ? "bg-[#2EC4B6]" : "bg-white"}`}
-            />
+              onClick={() => (act === "morph" ? onRung(i) : onBeat(i))}
+              className="flex h-11 w-11 items-center justify-center"
+            >
+              <span
+                className={`h-3 w-7 rounded-full border-2 border-[#2A1F14] ${(act === "morph" ? i === rung : i === beat) ? "bg-[#2EC4B6]" : "bg-white"}`}
+              />
+            </button>
           ))}
         </div>
       </div>
 
-      <p className="text-sm font-bold text-teal-800">這一頁不會自己跳。讀完、說完，再按下一幕。</p>
+      <p className="text-sm font-bold text-teal-800">{hint}</p>
 
       {act === "morph" ? (
         <div className="grid grid-cols-3 gap-2 md:gap-4">
@@ -76,7 +95,7 @@ export function SceneReel({
             <button
               key={id}
               type="button"
-              onClick={() => setRung(i)}
+              onClick={() => onRung(i)}
               className={`overflow-hidden rounded-3xl ring-4 transition ${
                 i === rung ? "ring-amber-400 scale-[1.02]" : "ring-transparent opacity-80"
               }`}
@@ -106,14 +125,14 @@ export function SceneReel({
             <p className="text-xl font-semibold text-teal-950 md:text-2xl">{caption}</p>
             <p className="mt-1 text-sm text-teal-700">{captionEn}</p>
           </div>
-          <SpeakButton text={caption} />
+          <SpeakButton text={caption} clip={`scene:${lesson.id}:${act}:${act === "morph" ? rung : beat}`} />
         </div>
       </div>
 
       <div className="flex flex-wrap justify-between gap-2">
         <button
           type="button"
-          className="h-12 rounded-full border-4 border-[#2A1F14] bg-white px-5 text-lg font-black text-[#2A1F14] shadow-[4px_4px_0_#2A1F14] disabled:opacity-40"
+          className="inline-flex h-12 min-w-11 items-center rounded-full border-4 border-[#2A1F14] bg-white px-5 text-lg font-black text-[#2A1F14] shadow-[4px_4px_0_#2A1F14] disabled:opacity-40"
           onClick={goPrev}
           disabled={act === "morph" && rung === 0}
         >
@@ -121,7 +140,7 @@ export function SceneReel({
         </button>
         <button
           type="button"
-          className="h-12 rounded-full border-4 border-[#2A1F14] bg-[#FF8FAB] px-6 text-lg font-black text-[#2A1F14] shadow-[4px_4px_0_#2A1F14]"
+          className="inline-flex h-12 min-w-11 items-center rounded-full border-4 border-[#2A1F14] bg-[#FF8FAB] px-6 text-lg font-black text-[#2A1F14] shadow-[4px_4px_0_#2A1F14]"
           onClick={goNext}
         >
           {lastLife ? "看完了，去認字" : "下一幕"}

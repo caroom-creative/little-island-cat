@@ -1,6 +1,7 @@
 "use client";
 
-import { CHARACTERS, COMPOUNDS } from "@/data/characters";
+import { CHARACTERS } from "@/data/characters";
+import { GLOSSARY } from "@/data/glossary";
 import { ISLAND_ORDER } from "@/data/islands";
 import type { IslandId } from "@/data/types";
 
@@ -41,8 +42,13 @@ export const DEFAULT_DAILY = {
 let cachedRaw: string | null | undefined;
 let cachedState: ProgressState = EMPTY;
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
+export function hkToday() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Hong_Kong" });
+}
+
+export function hkYesterday() {
+  const [y, m, d] = hkToday().split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
 }
 
 function seed(date: string) {
@@ -87,13 +93,18 @@ export function saveProgress(state: ProgressState) {
 }
 
 export function touchStreak(state: ProgressState): ProgressState {
-  const d = today();
+  const d = hkToday();
   if (state.lastPlayDate === d) return state;
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const y = yesterday.toISOString().slice(0, 10);
+  const y = hkYesterday();
   const streak = state.lastPlayDate === y ? state.streak + 1 : 1;
   return { ...state, streak, lastPlayDate: d };
+}
+
+export function starsFromSteps(done?: Partial<Record<LessonStep, boolean>>) {
+  if (done?.morph && done?.card && done?.write) return 3;
+  if (done?.morph && done?.card) return 2;
+  if (done?.morph) return 1;
+  return 0;
 }
 
 export function markStep(state: ProgressState, id: string, step: LessonStep): ProgressState {
@@ -104,11 +115,8 @@ export function markStep(state: ProgressState, id: string, step: LessonStep): Pr
       [id]: { ...state.steps[id], [step]: true },
     },
   });
-  const done = next.steps[id];
-  const complete = Boolean(done?.morph && done?.card && done?.write);
   const stars = { ...next.stars };
-  if (complete) stars[id] = Math.max(stars[id] ?? 0, 3);
-  else stars[id] = Math.max(stars[id] ?? 0, Object.values(done ?? {}).filter(Boolean).length);
+  stars[id] = Math.max(stars[id] ?? 0, starsFromSteps(next.steps[id]));
   return { ...next, stars };
 }
 
@@ -124,7 +132,11 @@ export function resetProgress() {
 
 export function isLessonComplete(state: ProgressState, id: string) {
   const s = state.steps[id];
-  return Boolean(s?.morph && s?.card && s?.write);
+  return Boolean(s?.morph && s?.card);
+}
+
+export function hasAnyProgress(state: ProgressState) {
+  return totalStars(state) > 0 || Object.keys(state.steps).length > 0;
 }
 
 export function islandStars(state: ProgressState, island: IslandId) {
@@ -137,29 +149,38 @@ export function totalStars(state: ProgressState) {
   return Object.values(state.stars).reduce((a, b) => a + b, 0);
 }
 
-export function ensureDaily(state: ProgressState): ProgressState {
-  const d = today();
-  if (state.daily?.date === d) return state;
-  const rand = seed(d);
-  const incomplete = CHARACTERS.filter((c) => !isLessonComplete(state, c.id));
-  const pool = incomplete.length >= 3 ? incomplete : CHARACTERS;
-  const picked: string[] = [];
-  const copy = [...pool];
-  while (picked.length < 3 && copy.length) {
-    const i = Math.floor(rand() * copy.length);
-    picked.push(copy.splice(i, 1)[0].id);
+function shufflePick<T>(items: T[], rand: () => number) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  const word = COMPOUNDS[Math.floor(rand() * COMPOUNDS.length)];
+  return copy;
+}
+
+export function ensureDaily(state: ProgressState): ProgressState {
+  const d = hkToday();
+  if (state.daily?.date === d && GLOSSARY.some((w) => w.text === state.daily?.wordText)) return state;
+  const rand = seed(d);
+  const word = GLOSSARY[Math.floor(rand() * GLOSSARY.length)] ?? GLOSSARY[0];
+  const fromWord = [...word.text]
+    .map((g) => CHARACTERS.find((c) => c.char === g)?.id)
+    .filter((id): id is string => Boolean(id));
+  const used = new Set(fromWord);
+  const incomplete = CHARACTERS.filter((c) => !used.has(c.id) && !isLessonComplete(state, c.id));
+  const rest = incomplete.length ? incomplete : CHARACTERS.filter((c) => !used.has(c.id));
+  const third = rest.length ? rest[Math.floor(rand() * rest.length)].id : CHARACTERS[0].id;
+  const charIds = shufflePick([...fromWord, third], rand).slice(0, 3);
   return {
     ...state,
-    daily: { date: d, charIds: picked, wordText: word.text, done: [] },
+    daily: { date: d, charIds, wordText: word.text, done: [] },
   };
 }
 
 export function markDailyItem(state: ProgressState, item: string): ProgressState {
   const cur = ensureDaily(state);
   if (!cur.daily || cur.daily.done.includes(item)) return cur;
-  return { ...cur, daily: { ...cur.daily, done: [...cur.daily.done, item] } };
+  return touchStreak({ ...cur, daily: { ...cur.daily, done: [...cur.daily.done, item] } });
 }
 
 export function nextLessonId(state: ProgressState) {

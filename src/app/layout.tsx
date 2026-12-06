@@ -17,7 +17,10 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://littleislandcat.com"),
-  title: "繁字貓島 · Little Island Cat",
+  title: {
+    default: "繁字貓島 · Little Island Cat",
+    template: "%s · 繁字貓島",
+  },
   description: "跟小島貓學繁體書面語：象形卡通、粵拼、英文、粵語朗讀、米字格寫字。",
 };
 

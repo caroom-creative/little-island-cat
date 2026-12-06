@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "npx --yes serve out -p 4317",
     "lint": "eslint",
+    "audio": "npx tsx scripts/generate-audio.ts",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

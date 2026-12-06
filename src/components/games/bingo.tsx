@@ -36,6 +36,7 @@ export function BingoBoard() {
   const [found, setFound] = useState<string[]>([]);
   const [claimed, setClaimed] = useState<number[]>([]);
   const [message, setMessage] = useState("點兩個字，組成一個詞。");
+  const [speakIndex, setSpeakIndex] = useState(0);
 
   const map = useMemo(() => {
     const m = new Map<string, string>();
@@ -63,6 +64,7 @@ export function BingoBoard() {
       setPicked([]);
       if (nextFound.length === pairs.length) {
         setMessage("Bingo！全部連上了。");
+        setSpeakIndex(0);
         winBingo();
       }
     } else {
@@ -72,6 +74,7 @@ export function BingoBoard() {
   }
 
   const won = found.length === pairs.length;
+  const speakWord = found[speakIndex];
 
   return (
     <div className="flex flex-col gap-5">
@@ -89,7 +92,7 @@ export function BingoBoard() {
               key={`${ch}-${i}`}
               type="button"
               onClick={() => tap(i)}
-              className={`aspect-square rounded-3xl font-serif text-4xl md:text-5xl ${
+              className={`aspect-square min-h-11 rounded-3xl font-serif text-4xl md:text-5xl ${
                 taken
                   ? "bg-emerald-200 text-emerald-900"
                   : active
@@ -108,14 +111,25 @@ export function BingoBoard() {
             key={w.text}
             className={`rounded-full px-3 py-1 text-sm ${found.includes(w.text) ? "bg-emerald-200 text-emerald-900" : "bg-white text-teal-800"}`}
           >
-            {found.includes(w.text) ? w.text : "？？"} · {w.english}
+            {found.includes(w.text) ? `${w.text} · ${w.english}` : "？？"}
           </span>
         ))}
       </div>
       {won ? (
         <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-amber-200 p-4">
-          <p className="font-bold text-teal-950">全部連上了！</p>
-          <SpeakButton text={found.join("，")} />
+          <p className="font-bold text-teal-950">全部連上了！這局算一場雙連勝。</p>
+          {speakWord ? (
+            <SpeakButton text={speakWord} clip={`word:${speakWord}`} />
+          ) : null}
+          {speakIndex < found.length - 1 ? (
+            <Button
+              variant="outline"
+              className="h-11 rounded-2xl"
+              onClick={() => setSpeakIndex((n) => n + 1)}
+            >
+              下一個詞
+            </Button>
+          ) : null}
           <Button
             className="h-11 rounded-2xl bg-teal-700 text-white hover:bg-teal-800"
             onClick={() => {
@@ -123,6 +137,7 @@ export function BingoBoard() {
               setPicked([]);
               setFound([]);
               setClaimed([]);
+              setSpeakIndex(0);
               setMessage("點兩個字，組成一個詞。");
             }}
           >

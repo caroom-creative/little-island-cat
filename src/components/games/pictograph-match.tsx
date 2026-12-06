@@ -5,7 +5,6 @@ import { CHARACTERS } from "@/data/characters";
 import { Pictograph } from "@/components/pictograph/glyphs";
 import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
-import { useProgress } from "@/lib/use-progress";
 
 function pickRound(exclude?: string, random = Math.random) {
   const pool = CHARACTERS.filter((c) => c.id !== exclude);
@@ -25,7 +24,6 @@ const FIRST_ROUND = {
 };
 
 export function PictographMatch() {
-  const { mark } = useProgress();
   const [round, setRound] = useState(FIRST_ROUND);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -44,8 +42,9 @@ export function PictographMatch() {
         <div>
           <h1 className="text-3xl font-black text-teal-950">看圖識字</h1>
           <p className="text-teal-700">Match the pictograph to the character.</p>
+          <p className="mt-1 text-sm font-bold text-teal-800">本局星星只是練習分數，不會加到島上的星。</p>
         </div>
-        <p className="rounded-full bg-white px-4 py-2 font-bold text-teal-800">星 {score}</p>
+        <p className="rounded-full bg-white px-4 py-2 font-bold text-teal-800">本局 {score}</p>
       </div>
       <div className="mx-auto w-full max-w-sm">
         <Pictograph char={round.answer.char} />
@@ -68,12 +67,9 @@ export function PictographMatch() {
               disabled={done}
               onClick={() => {
                 setPicked(opt.id);
-                if (opt.id === round.answer.id) {
-                  setScore((n) => n + 1);
-                  mark(opt.id, "card");
-                }
+                if (opt.id === round.answer.id) setScore((n) => n + 1);
               }}
-              className={`rounded-3xl border-4 bg-white py-6 font-serif text-5xl transition ${
+              className={`min-h-11 rounded-3xl border-4 bg-white py-6 font-serif text-5xl transition ${
                 state === "right"
                   ? "border-emerald-400 bg-emerald-50"
                   : state === "wrong"
@@ -88,7 +84,7 @@ export function PictographMatch() {
       </div>
       {done ? (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <SpeakButton text={round.answer.char} />
+          <SpeakButton text={round.answer.char} clip={`char:${round.answer.id}`} />
           <p className="font-mono text-teal-800">{round.answer.jyutping}</p>
           <p className="text-teal-700">{round.answer.english}</p>
           <Button

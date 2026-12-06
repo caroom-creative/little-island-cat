@@ -1,4 +1,4 @@
-import type { CharacterLesson, Word } from "./types";
+import type { CharacterLesson } from "./types";
 
 export const CHARACTERS: CharacterLesson[] = [
   {
@@ -11,8 +11,8 @@ export const CHARACTERS: CharacterLesson[] = [
     hintEn: "A sun with a mark in the middle.",
     strokeCount: 4,
     words: [
+      { text: "日月", jyutping: "jat6 jyut6", english: "sun and moon" },
       { text: "日出", jyutping: "jat6 ceot1", english: "sunrise" },
-      { text: "日子", jyutping: "jat6 zi2", english: "days" },
     ],
     sentence: "今日的{{日}}出很美。",
     sentenceEn: "Today's sunrise is beautiful.",
@@ -33,8 +33,8 @@ export const CHARACTERS: CharacterLesson[] = [
     hintEn: "A crescent moon.",
     strokeCount: 4,
     words: [
+      { text: "日月", jyutping: "jat6 jyut6", english: "sun and moon" },
       { text: "月亮", jyutping: "jyut6 loeng6", english: "the moon" },
-      { text: "月光", jyutping: "jyut6 gwong1", english: "moonlight" },
     ],
     sentence: "晚上可以看到{{月}}亮。",
     sentenceEn: "At night we can see the moon.",
@@ -278,8 +278,8 @@ export const CHARACTERS: CharacterLesson[] = [
       { text: "目光", jyutping: "muk6 gwong1", english: "gaze" },
       { text: "眉目", jyutping: "mei4 muk6", english: "looks / features" },
     ],
-    sentence: "請用{{目}}睛看看這幅畫。",
-    sentenceEn: "Please look at this picture with your eyes.",
+    sentence: "請用這雙「{{目}}」看看這幅畫。",
+    sentenceEn: "Please look at this picture with these eyes.",
     life: [
       { kind: "home", caption: "孩子睜大眼睛看書。", captionEn: "A child opens their eyes wide to read." },
       { kind: "peek", caption: "從門縫用眼睛偷看。", captionEn: "They peek through the door with one eye." },
@@ -298,7 +298,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 4,
     words: [
       { text: "洗手", jyutping: "sai2 sau2", english: "wash hands" },
-      { text: "手足", jyutping: "sau2 zuk1", english: "hands and feet / siblings" },
+      { text: "手足", jyutping: "sau2 zuk1", english: "hands and feet" },
     ],
     sentence: "請舉起你的{{手}}。",
     sentenceEn: "Please raise your hand.",
@@ -320,7 +320,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 6,
     words: [
       { text: "耳朵", jyutping: "ji5 do2", english: "ear" },
-      { text: "木耳", jyutping: "muk6 ji5", english: "wood ear mushroom" },
+      { text: "耳目", jyutping: "ji5 muk6", english: "ears and eyes" },
     ],
     sentence: "請用{{耳}}朵聽一聽。",
     sentenceEn: "Please listen with your ears.",
@@ -364,7 +364,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 7,
     words: [
       { text: "手足", jyutping: "sau2 zuk1", english: "hands and feet" },
-      { text: "充足", jyutping: "cung1 zuk1", english: "enough" },
+      { text: "足跡", jyutping: "zuk1 zik1", english: "footprints" },
     ],
     sentence: "用{{足}}走路去公園。",
     sentenceEn: "Walk to the park on your feet.",
@@ -430,7 +430,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 9,
     words: [
       { text: "首先", jyutping: "sau2 sin1", english: "first of all" },
-      { text: "部首", jyutping: "bou6 sau2", english: "radical" },
+      { text: "首字", jyutping: "sau2 zi6", english: "the first character" },
     ],
     sentence: "{{首}}先，我們看這個字。",
     sentenceEn: "First, we look at this character.",
@@ -650,7 +650,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 11,
     words: [
       { text: "大象", jyutping: "daai6 zoeng6", english: "elephant" },
-      { text: "形象", jyutping: "jing4 zoeng6", english: "image / form" },
+      { text: "象牙", jyutping: "zoeng6 ngaa4", english: "ivory" },
     ],
     sentence: "{{象}}用長鼻子卷起樹枝。",
     sentenceEn: "The elephant picks up a branch with its trunk.",
@@ -870,7 +870,7 @@ export const CHARACTERS: CharacterLesson[] = [
     strokeCount: 6,
     words: [
       { text: "竹子", jyutping: "zuk1 zi2", english: "bamboo" },
-      { text: "竹葉", jyutping: "zuk1 jip6", english: "bamboo leaves" },
+      { text: "竹木", jyutping: "zuk1 muk6", english: "bamboo and wood" },
     ],
     sentence: "熊貓喜歡吃{{竹}}葉。",
     sentenceEn: "Pandas like to eat bamboo leaves.",
@@ -883,16 +883,7 @@ export const CHARACTERS: CharacterLesson[] = [
   },
 ];
 
-export const COMPOUNDS: Word[] = [
-  { text: "日月", jyutping: "jat6 jyut6", english: "sun and moon" },
-  { text: "山水", jyutping: "saan1 seoi2", english: "landscape" },
-  { text: "大火", jyutping: "daai6 fo2", english: "big fire" },
-  { text: "手足", jyutping: "sau2 zuk1", english: "hands and feet" },
-  { text: "人口", jyutping: "jan4 hau2", english: "people" },
-  { text: "竹葉", jyutping: "zuk1 jip6", english: "bamboo leaves" },
-  { text: "下雨", jyutping: "haa6 jyu5", english: "to rain" },
-  { text: "小魚", jyutping: "siu2 jyu4", english: "little fish" },
-];
+export { GLOSSARY as COMPOUNDS } from "./glossary";
 
 export function getCharacter(id: string) {
   return CHARACTERS.find((c) => c.id === id);

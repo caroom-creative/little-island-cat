@@ -12,7 +12,7 @@ function Frame({
   className?: string;
 }) {
   return (
-    <svg viewBox="0 0 200 200" className={className} role="img">
+    <svg viewBox="0 0 200 200" className={className} role="presentation" aria-hidden>
       <rect x="5" y="5" width="190" height="190" rx="40" fill={bg} stroke={LINE} strokeWidth="8" />
       {children}
     </svg>
@@ -46,7 +46,7 @@ export function Pictograph({
   style?: CSSProperties;
 }) {
   return (
-    <div className={className} style={style}>
+    <div className={className} style={style} role="img" aria-label={`象形圖「${char}」`}>
       {glyph(char)}
     </div>
   );
@@ -534,7 +534,7 @@ function glyph(char: string) {
 
 export function BronzeGlyph({ char, className }: { char: string; className?: string }) {
   return (
-    <svg viewBox="0 0 200 200" className={className} role="img">
+    <svg viewBox="0 0 200 200" className={className} role="img" aria-label={`古文字「${char}」`}>
       <rect x="5" y="5" width="190" height="190" rx="40" fill="#6B3F1D" stroke={LINE} strokeWidth="8" />
       <text
         x="100"

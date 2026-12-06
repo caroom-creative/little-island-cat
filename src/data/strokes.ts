@@ -89,6 +89,7 @@ const BY_CHAR: Record<string, StrokeData> = {
   竹: zukBamboo,
 };
 
+/** Writing quizzes follow Hong Kong primary-school stroke order where it differs from the source JSON. */
 export function getStrokeData(char: string): StrokeData {
   const data = BY_CHAR[char];
   if (!data) {

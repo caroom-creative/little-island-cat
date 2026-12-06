@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "char:ri",
+    "text": "日"
+  },
+  {
+    "id": "sentence:ri",
+    "text": "今日的日出很美。"
+  },
+  {
+    "id": "scene:ri:morph:0",
+    "text": "像一顆太陽，中間有一點。"
+  },
+  {
+    "id": "scene:ri:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ri:morph:2",
+    "text": "現在寫的「日」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ri:life:0",
+    "text": "小島貓走到外頭，旁邊是「日」的圖。"
+  },
+  {
+    "id": "scene:ri:life:1",
+    "text": "小島貓在屋子裡，看著「日」。"
+  },
+  {
+    "id": "scene:ri:life:2",
+    "text": "小島貓揮手，和「日」一起玩。"
+  },
+  {
+    "id": "scene:ri:life:3",
+    "text": "小島貓站在草地上，看著「日」。"
+  },
+  {
+    "id": "char:jyut",
+    "text": "月"
+  },
+  {
+    "id": "sentence:jyut",
+    "text": "晚上可以看到月亮。"
+  },
+  {
+    "id": "scene:jyut:morph:0",
+    "text": "像一彎月牙。"
+  },
+  {
+    "id": "scene:jyut:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:jyut:morph:2",
+    "text": "現在寫的「月」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:jyut:life:0",
+    "text": "小島貓走到外頭，旁邊是「月」的圖。"
+  },
+  {
+    "id": "scene:jyut:life:1",
+    "text": "小島貓從門後探出來，看「月」。"
+  },
+  {
+    "id": "scene:jyut:life:2",
+    "text": "小島貓走近「月」的圖。"
+  },
+  {
+    "id": "scene:jyut:life:3",
+    "text": "小島貓在屋子裡，看著「月」。"
+  },
+  {
+    "id": "char:saan",
+    "text": "山"
+  },
+  {
+    "id": "sentence:saan",
+    "text": "我們去爬山。"
+  },
+  {
+    "id": "scene:saan:morph:0",
+    "text": "三座山峰連在一起。"
+  },
+  {
+    "id": "scene:saan:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:saan:morph:2",
+    "text": "現在寫的「山」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:saan:life:0",
+    "text": "小島貓站在草地上，看著「山」。"
+  },
+  {
+    "id": "scene:saan:life:1",
+    "text": "小島貓走到外頭，旁邊是「山」的圖。"
+  },
+  {
+    "id": "scene:saan:life:2",
+    "text": "小島貓走近「山」的圖。"
+  },
+  {
+    "id": "scene:saan:life:3",
+    "text": "小島貓揮手，和「山」一起玩。"
+  },
+  {
+    "id": "char:seoi",
+    "text": "水"
+  },
+  {
+    "id": "sentence:seoi",
+    "text": "這些是清澈的水滴。"
+  },
+  {
+    "id": "scene:seoi:morph:0",
+    "text": "像河水在兩岸之間流動。"
+  },
+  {
+    "id": "scene:seoi:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:seoi:morph:2",
+    "text": "現在寫的「水」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:seoi:life:0",
+    "text": "小島貓站在草地上，看著「水」。"
+  },
+  {
+    "id": "scene:seoi:life:1",
+    "text": "小島貓在屋子裡，看著「水」。"
+  },
+  {
+    "id": "scene:seoi:life:2",
+    "text": "小島貓揮手，和「水」一起玩。"
+  },
+  {
+    "id": "scene:seoi:life:3",
+    "text": "小島貓走近「水」的圖。"
+  },
+  {
+    "id": "char:fo",
+    "text": "火"
+  },
+  {
+    "id": "sentence:fo",
+    "text": "營火的火光很暖。"
+  },
+  {
+    "id": "scene:fo:morph:0",
+    "text": "像向上跳的火苗。"
+  },
+  {
+    "id": "scene:fo:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:fo:morph:2",
+    "text": "現在寫的「火」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:fo:life:0",
+    "text": "小島貓走到外頭，旁邊是「火」的圖。"
+  },
+  {
+    "id": "scene:fo:life:1",
+    "text": "小島貓在屋子裡，看著「火」。"
+  },
+  {
+    "id": "scene:fo:life:2",
+    "text": "小島貓走近「火」的圖。"
+  },
+  {
+    "id": "scene:fo:life:3",
+    "text": "小島貓揮手，和「火」一起玩。"
+  },
+  {
+    "id": "char:muk",
+    "text": "木"
+  },
+  {
+    "id": "sentence:muk",
+    "text": "公園裡有很多木。"
+  },
+  {
+    "id": "scene:muk:morph:0",
+    "text": "像一棵樹：樹幹、樹枝、樹根。"
+  },
+  {
+    "id": "scene:muk:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:muk:morph:2",
+    "text": "現在寫的「木」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:muk:life:0",
+    "text": "小島貓站在草地上，看著「木」。"
+  },
+  {
+    "id": "scene:muk:life:1",
+    "text": "小島貓走到外頭，旁邊是「木」的圖。"
+  },
+  {
+    "id": "scene:muk:life:2",
+    "text": "小島貓走近「木」的圖。"
+  },
+  {
+    "id": "scene:muk:life:3",
+    "text": "小島貓揮手，和「木」一起玩。"
+  },
+  {
+    "id": "char:tin",
+    "text": "田"
+  },
+  {
+    "id": "sentence:tin",
+    "text": "農夫在田裡工作。"
+  },
+  {
+    "id": "scene:tin:morph:0",
+    "text": "像一塊分成格子的稻田。"
+  },
+  {
+    "id": "scene:tin:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:tin:morph:2",
+    "text": "現在寫的「田」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:tin:life:0",
+    "text": "小島貓站在草地上，看著「田」。"
+  },
+  {
+    "id": "scene:tin:life:1",
+    "text": "小島貓走到外頭，旁邊是「田」的圖。"
+  },
+  {
+    "id": "scene:tin:life:2",
+    "text": "小島貓走近「田」的圖。"
+  },
+  {
+    "id": "scene:tin:life:3",
+    "text": "小島貓在屋子裡，看著「田」。"
+  },
+  {
+    "id": "char:jyu",
+    "text": "雨"
+  },
+  {
+    "id": "sentence:jyu",
+    "text": "今天下雨了。"
+  },
+  {
+    "id": "scene:jyu:morph:0",
+    "text": "像雲下掉下來的雨點。"
+  },
+  {
+    "id": "scene:jyu:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:jyu:morph:2",
+    "text": "現在寫的「雨」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:jyu:life:0",
+    "text": "小島貓走到外頭，旁邊是「雨」的圖。"
+  },
+  {
+    "id": "scene:jyu:life:1",
+    "text": "小島貓走近「雨」的圖。"
+  },
+  {
+    "id": "scene:jyu:life:2",
+    "text": "小島貓在屋子裡，看著「雨」。"
+  },
+  {
+    "id": "scene:jyu:life:3",
+    "text": "小島貓揮手，和「雨」一起玩。"
+  },
+  {
+    "id": "char:sek",
+    "text": "石"
+  },
+  {
+    "id": "sentence:sek",
+    "text": "溪邊有很多石頭。"
+  },
+  {
+    "id": "scene:sek:morph:0",
+    "text": "像山崖下的一塊石頭。"
+  },
+  {
+    "id": "scene:sek:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:sek:morph:2",
+    "text": "現在寫的「石」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:sek:life:0",
+    "text": "小島貓站在草地上，看著「石」。"
+  },
+  {
+    "id": "scene:sek:life:1",
+    "text": "小島貓走近「石」的圖。"
+  },
+  {
+    "id": "scene:sek:life:2",
+    "text": "小島貓揮手，和「石」一起玩。"
+  },
+  {
+    "id": "scene:sek:life:3",
+    "text": "小島貓走到外頭，旁邊是「石」的圖。"
+  },
+  {
+    "id": "char:cyun",
+    "text": "川"
+  },
+  {
+    "id": "sentence:cyun",
+    "text": "小川流向大海。"
+  },
+  {
+    "id": "scene:cyun:morph:0",
+    "text": "像三條流水並排而下。"
+  },
+  {
+    "id": "scene:cyun:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:cyun:morph:2",
+    "text": "現在寫的「川」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:cyun:life:0",
+    "text": "小島貓站在草地上，看著「川」。"
+  },
+  {
+    "id": "scene:cyun:life:1",
+    "text": "小島貓走到外頭，旁邊是「川」的圖。"
+  },
+  {
+    "id": "scene:cyun:life:2",
+    "text": "小島貓揮手，和「川」一起玩。"
+  },
+  {
+    "id": "scene:cyun:life:3",
+    "text": "小島貓在屋子裡，看著「川」。"
+  },
+  {
+    "id": "char:jan",
+    "text": "人"
+  },
+  {
+    "id": "sentence:jan",
+    "text": "這裡有三個人。"
+  },
+  {
+    "id": "scene:jan:morph:0",
+    "text": "像一個人張開雙腳站著。"
+  },
+  {
+    "id": "scene:jan:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:jan:morph:2",
+    "text": "現在寫的「人」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:jan:life:0",
+    "text": "小島貓在屋子裡，看著「人」。"
+  },
+  {
+    "id": "scene:jan:life:1",
+    "text": "小島貓走到外頭，旁邊是「人」的圖。"
+  },
+  {
+    "id": "scene:jan:life:2",
+    "text": "小島貓揮手，和「人」一起玩。"
+  },
+  {
+    "id": "scene:jan:life:3",
+    "text": "小島貓走近「人」的圖。"
+  },
+  {
+    "id": "char:hau",
+    "text": "口"
+  },
+  {
+    "id": "sentence:hau",
+    "text": "請張開口，說「啊」。"
+  },
+  {
+    "id": "scene:hau:morph:0",
+    "text": "像一張張開的嘴。"
+  },
+  {
+    "id": "scene:hau:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:hau:morph:2",
+    "text": "現在寫的「口」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:hau:life:0",
+    "text": "小島貓從門後探出來，看「口」。"
+  },
+  {
+    "id": "scene:hau:life:1",
+    "text": "小島貓在屋子裡，看著「口」。"
+  },
+  {
+    "id": "scene:hau:life:2",
+    "text": "小島貓走近「口」的圖。"
+  },
+  {
+    "id": "scene:hau:life:3",
+    "text": "小島貓揮手，和「口」一起玩。"
+  },
+  {
+    "id": "char:muk-eye",
+    "text": "目"
+  },
+  {
+    "id": "sentence:muk-eye",
+    "text": "請用這雙「目」看看這幅畫。"
+  },
+  {
+    "id": "scene:muk-eye:morph:0",
+    "text": "像一隻側放的眼睛。"
+  },
+  {
+    "id": "scene:muk-eye:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:muk-eye:morph:2",
+    "text": "現在寫的「目」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:muk-eye:life:0",
+    "text": "小島貓在屋子裡，看著「目」。"
+  },
+  {
+    "id": "scene:muk-eye:life:1",
+    "text": "小島貓從門後探出來，看「目」。"
+  },
+  {
+    "id": "scene:muk-eye:life:2",
+    "text": "小島貓揮手，和「目」一起玩。"
+  },
+  {
+    "id": "scene:muk-eye:life:3",
+    "text": "小島貓走到外頭，旁邊是「目」的圖。"
+  },
+  {
+    "id": "char:sau",
+    "text": "手"
+  },
+  {
+    "id": "sentence:sau",
+    "text": "請舉起你的手。"
+  },
+  {
+    "id": "scene:sau:morph:0",
+    "text": "像一隻張開手指的手。"
+  },
+  {
+    "id": "scene:sau:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:sau:morph:2",
+    "text": "現在寫的「手」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:sau:life:0",
+    "text": "小島貓揮手，和「手」一起玩。"
+  },
+  {
+    "id": "scene:sau:life:1",
+    "text": "小島貓在屋子裡，看著「手」。"
+  },
+  {
+    "id": "scene:sau:life:2",
+    "text": "小島貓走近「手」的圖。"
+  },
+  {
+    "id": "scene:sau:life:3",
+    "text": "小島貓走到外頭，旁邊是「手」的圖。"
+  },
+  {
+    "id": "char:ji",
+    "text": "耳"
+  },
+  {
+    "id": "sentence:ji",
+    "text": "請用耳朵聽一聽。"
+  },
+  {
+    "id": "scene:ji:morph:0",
+    "text": "像一隻耳朵的形狀。"
+  },
+  {
+    "id": "scene:ji:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ji:morph:2",
+    "text": "現在寫的「耳」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ji:life:0",
+    "text": "小島貓在屋子裡，看著「耳」。"
+  },
+  {
+    "id": "scene:ji:life:1",
+    "text": "小島貓走到外頭，旁邊是「耳」的圖。"
+  },
+  {
+    "id": "scene:ji:life:2",
+    "text": "小島貓揮手，和「耳」一起玩。"
+  },
+  {
+    "id": "scene:ji:life:3",
+    "text": "小島貓走近「耳」的圖。"
+  },
+  {
+    "id": "char:sam",
+    "text": "心"
+  },
+  {
+    "id": "sentence:sam",
+    "text": "我的心裡很高興。"
+  },
+  {
+    "id": "scene:sam:morph:0",
+    "text": "像一顆心的輪廓。"
+  },
+  {
+    "id": "scene:sam:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:sam:morph:2",
+    "text": "現在寫的「心」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:sam:life:0",
+    "text": "小島貓在屋子裡，看著「心」。"
+  },
+  {
+    "id": "scene:sam:life:1",
+    "text": "小島貓走近「心」的圖。"
+  },
+  {
+    "id": "scene:sam:life:2",
+    "text": "小島貓揮手，和「心」一起玩。"
+  },
+  {
+    "id": "scene:sam:life:3",
+    "text": "小島貓走到外頭，旁邊是「心」的圖。"
+  },
+  {
+    "id": "char:zuk",
+    "text": "足"
+  },
+  {
+    "id": "sentence:zuk",
+    "text": "用足走路去公園。"
+  },
+  {
+    "id": "scene:zuk:morph:0",
+    "text": "上面像膝蓋，下面像腳。"
+  },
+  {
+    "id": "scene:zuk:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:zuk:morph:2",
+    "text": "現在寫的「足」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:zuk:life:0",
+    "text": "小島貓走到外頭，旁邊是「足」的圖。"
+  },
+  {
+    "id": "scene:zuk:life:1",
+    "text": "小島貓揮手，和「足」一起玩。"
+  },
+  {
+    "id": "scene:zuk:life:2",
+    "text": "小島貓在屋子裡，看著「足」。"
+  },
+  {
+    "id": "scene:zuk:life:3",
+    "text": "小島貓走近「足」的圖。"
+  },
+  {
+    "id": "char:ngaa",
+    "text": "牙"
+  },
+  {
+    "id": "sentence:ngaa",
+    "text": "每天早晚要刷牙。"
+  },
+  {
+    "id": "scene:ngaa:morph:0",
+    "text": "像交叉的牙齒。"
+  },
+  {
+    "id": "scene:ngaa:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ngaa:morph:2",
+    "text": "現在寫的「牙」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ngaa:life:0",
+    "text": "小島貓在屋子裡，看著「牙」。"
+  },
+  {
+    "id": "scene:ngaa:life:1",
+    "text": "小島貓走近「牙」的圖。"
+  },
+  {
+    "id": "scene:ngaa:life:2",
+    "text": "小島貓揮手，和「牙」一起玩。"
+  },
+  {
+    "id": "scene:ngaa:life:3",
+    "text": "小島貓從門後探出來，看「牙」。"
+  },
+  {
+    "id": "char:mou",
+    "text": "毛"
+  },
+  {
+    "id": "sentence:mou",
+    "text": "小貓的毛很柔軟。"
+  },
+  {
+    "id": "scene:mou:morph:0",
+    "text": "像向上翹的毛。"
+  },
+  {
+    "id": "scene:mou:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:mou:morph:2",
+    "text": "現在寫的「毛」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:mou:life:0",
+    "text": "小島貓走近「毛」的圖。"
+  },
+  {
+    "id": "scene:mou:life:1",
+    "text": "小島貓在屋子裡，看著「毛」。"
+  },
+  {
+    "id": "scene:mou:life:2",
+    "text": "小島貓走到外頭，旁邊是「毛」的圖。"
+  },
+  {
+    "id": "scene:mou:life:3",
+    "text": "小島貓揮手，和「毛」一起玩。"
+  },
+  {
+    "id": "char:sau-head",
+    "text": "首"
+  },
+  {
+    "id": "sentence:sau-head",
+    "text": "首先，我們看這個字。"
+  },
+  {
+    "id": "scene:sau-head:morph:0",
+    "text": "像有頭髮的頭。"
+  },
+  {
+    "id": "scene:sau-head:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:sau-head:morph:2",
+    "text": "現在寫的「首」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:sau-head:life:0",
+    "text": "小島貓在屋子裡，看著「首」。"
+  },
+  {
+    "id": "scene:sau-head:life:1",
+    "text": "小島貓揮手，和「首」一起玩。"
+  },
+  {
+    "id": "scene:sau-head:life:2",
+    "text": "小島貓走近「首」的圖。"
+  },
+  {
+    "id": "scene:sau-head:life:3",
+    "text": "小島貓走到外頭，旁邊是「首」的圖。"
+  },
+  {
+    "id": "char:jyu-fish",
+    "text": "魚"
+  },
+  {
+    "id": "sentence:jyu-fish",
+    "text": "池裡有一條魚。"
+  },
+  {
+    "id": "scene:jyu-fish:morph:0",
+    "text": "像一條向上游的魚。"
+  },
+  {
+    "id": "scene:jyu-fish:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:jyu-fish:morph:2",
+    "text": "現在寫的「魚」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:jyu-fish:life:0",
+    "text": "小島貓站在草地上，看著「魚」。"
+  },
+  {
+    "id": "scene:jyu-fish:life:1",
+    "text": "小島貓走近「魚」的圖。"
+  },
+  {
+    "id": "scene:jyu-fish:life:2",
+    "text": "小島貓揮手，和「魚」一起玩。"
+  },
+  {
+    "id": "scene:jyu-fish:life:3",
+    "text": "小島貓走到外頭，旁邊是「魚」的圖。"
+  },
+  {
+    "id": "char:niu",
+    "text": "鳥"
+  },
+  {
+    "id": "sentence:niu",
+    "text": "鳥在樹上唱歌。"
+  },
+  {
+    "id": "scene:niu:morph:0",
+    "text": "像一隻有頭、身、爪的鳥。"
+  },
+  {
+    "id": "scene:niu:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:niu:morph:2",
+    "text": "現在寫的「鳥」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:niu:life:0",
+    "text": "小島貓走到外頭，旁邊是「鳥」的圖。"
+  },
+  {
+    "id": "scene:niu:life:1",
+    "text": "小島貓站在草地上，看著「鳥」。"
+  },
+  {
+    "id": "scene:niu:life:2",
+    "text": "小島貓走近「鳥」的圖。"
+  },
+  {
+    "id": "scene:niu:life:3",
+    "text": "小島貓揮手，和「鳥」一起玩。"
+  },
+  {
+    "id": "char:maa",
+    "text": "馬"
+  },
+  {
+    "id": "sentence:maa",
+    "text": "草原上有一匹馬。"
+  },
+  {
+    "id": "scene:maa:morph:0",
+    "text": "像一匹側身奔跑的馬。"
+  },
+  {
+    "id": "scene:maa:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:maa:morph:2",
+    "text": "現在寫的「馬」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:maa:life:0",
+    "text": "小島貓站在草地上，看著「馬」。"
+  },
+  {
+    "id": "scene:maa:life:1",
+    "text": "小島貓揮手，和「馬」一起玩。"
+  },
+  {
+    "id": "scene:maa:life:2",
+    "text": "小島貓走到外頭，旁邊是「馬」的圖。"
+  },
+  {
+    "id": "scene:maa:life:3",
+    "text": "小島貓走近「馬」的圖。"
+  },
+  {
+    "id": "char:joeng",
+    "text": "羊"
+  },
+  {
+    "id": "sentence:joeng",
+    "text": "山坡上有一隻羊。"
+  },
+  {
+    "id": "scene:joeng:morph:0",
+    "text": "像一隻帶角的羊頭。"
+  },
+  {
+    "id": "scene:joeng:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:joeng:morph:2",
+    "text": "現在寫的「羊」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:joeng:life:0",
+    "text": "小島貓站在草地上，看著「羊」。"
+  },
+  {
+    "id": "scene:joeng:life:1",
+    "text": "小島貓走近「羊」的圖。"
+  },
+  {
+    "id": "scene:joeng:life:2",
+    "text": "小島貓揮手，和「羊」一起玩。"
+  },
+  {
+    "id": "scene:joeng:life:3",
+    "text": "小島貓走到外頭，旁邊是「羊」的圖。"
+  },
+  {
+    "id": "char:ngau",
+    "text": "牛"
+  },
+  {
+    "id": "sentence:ngau",
+    "text": "牛在田邊吃草。"
+  },
+  {
+    "id": "scene:ngau:morph:0",
+    "text": "像一頭有角的牛。"
+  },
+  {
+    "id": "scene:ngau:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ngau:morph:2",
+    "text": "現在寫的「牛」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ngau:life:0",
+    "text": "小島貓站在草地上，看著「牛」。"
+  },
+  {
+    "id": "scene:ngau:life:1",
+    "text": "小島貓走到外頭，旁邊是「牛」的圖。"
+  },
+  {
+    "id": "scene:ngau:life:2",
+    "text": "小島貓揮手，和「牛」一起玩。"
+  },
+  {
+    "id": "scene:ngau:life:3",
+    "text": "小島貓在屋子裡，看著「牛」。"
+  },
+  {
+    "id": "char:cung",
+    "text": "蟲"
+  },
+  {
+    "id": "sentence:cung",
+    "text": "葉子上有一隻蟲。"
+  },
+  {
+    "id": "scene:cung:morph:0",
+    "text": "像許多小蟲在一起。"
+  },
+  {
+    "id": "scene:cung:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:cung:morph:2",
+    "text": "現在寫的「蟲」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:cung:life:0",
+    "text": "小島貓站在草地上，看著「蟲」。"
+  },
+  {
+    "id": "scene:cung:life:1",
+    "text": "小島貓從門後探出來，看「蟲」。"
+  },
+  {
+    "id": "scene:cung:life:2",
+    "text": "小島貓走近「蟲」的圖。"
+  },
+  {
+    "id": "scene:cung:life:3",
+    "text": "小島貓走到外頭，旁邊是「蟲」的圖。"
+  },
+  {
+    "id": "char:gwai",
+    "text": "龜"
+  },
+  {
+    "id": "sentence:gwai",
+    "text": "龜慢慢地走路。"
+  },
+  {
+    "id": "scene:gwai:morph:0",
+    "text": "像側身帶殼的烏龜。"
+  },
+  {
+    "id": "scene:gwai:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:gwai:morph:2",
+    "text": "現在寫的「龜」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:gwai:life:0",
+    "text": "小島貓站在草地上，看著「龜」。"
+  },
+  {
+    "id": "scene:gwai:life:1",
+    "text": "小島貓走到外頭，旁邊是「龜」的圖。"
+  },
+  {
+    "id": "scene:gwai:life:2",
+    "text": "小島貓揮手，和「龜」一起玩。"
+  },
+  {
+    "id": "scene:gwai:life:3",
+    "text": "小島貓走近「龜」的圖。"
+  },
+  {
+    "id": "char:luk",
+    "text": "鹿"
+  },
+  {
+    "id": "sentence:luk",
+    "text": "林中走出一隻鹿。"
+  },
+  {
+    "id": "scene:luk:morph:0",
+    "text": "像一頭有角的鹿。"
+  },
+  {
+    "id": "scene:luk:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:luk:morph:2",
+    "text": "現在寫的「鹿」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:luk:life:0",
+    "text": "小島貓站在草地上，看著「鹿」。"
+  },
+  {
+    "id": "scene:luk:life:1",
+    "text": "小島貓走到外頭，旁邊是「鹿」的圖。"
+  },
+  {
+    "id": "scene:luk:life:2",
+    "text": "小島貓從門後探出來，看「鹿」。"
+  },
+  {
+    "id": "scene:luk:life:3",
+    "text": "小島貓揮手，和「鹿」一起玩。"
+  },
+  {
+    "id": "char:hyun",
+    "text": "犬"
+  },
+  {
+    "id": "sentence:hyun",
+    "text": "這隻犬很忠誠。"
+  },
+  {
+    "id": "scene:hyun:morph:0",
+    "text": "像一隻側身的狗。"
+  },
+  {
+    "id": "scene:hyun:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:hyun:morph:2",
+    "text": "現在寫的「犬」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:hyun:life:0",
+    "text": "小島貓在屋子裡，看著「犬」。"
+  },
+  {
+    "id": "scene:hyun:life:1",
+    "text": "小島貓揮手，和「犬」一起玩。"
+  },
+  {
+    "id": "scene:hyun:life:2",
+    "text": "小島貓走到外頭，旁邊是「犬」的圖。"
+  },
+  {
+    "id": "scene:hyun:life:3",
+    "text": "小島貓走近「犬」的圖。"
+  },
+  {
+    "id": "char:zoeng",
+    "text": "象"
+  },
+  {
+    "id": "sentence:zoeng",
+    "text": "象用長鼻子卷起樹枝。"
+  },
+  {
+    "id": "scene:zoeng:morph:0",
+    "text": "像一頭有長鼻子的大象。"
+  },
+  {
+    "id": "scene:zoeng:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:zoeng:morph:2",
+    "text": "現在寫的「象」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:zoeng:life:0",
+    "text": "小島貓站在草地上，看著「象」。"
+  },
+  {
+    "id": "scene:zoeng:life:1",
+    "text": "小島貓走到外頭，旁邊是「象」的圖。"
+  },
+  {
+    "id": "scene:zoeng:life:2",
+    "text": "小島貓揮手，和「象」一起玩。"
+  },
+  {
+    "id": "scene:zoeng:life:3",
+    "text": "小島貓走近「象」的圖。"
+  },
+  {
+    "id": "char:mun",
+    "text": "門"
+  },
+  {
+    "id": "sentence:mun",
+    "text": "請把門輕輕關上。"
+  },
+  {
+    "id": "scene:mun:morph:0",
+    "text": "像兩扇打開的門。"
+  },
+  {
+    "id": "scene:mun:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:mun:morph:2",
+    "text": "現在寫的「門」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:mun:life:0",
+    "text": "小島貓在屋子裡，看著「門」。"
+  },
+  {
+    "id": "scene:mun:life:1",
+    "text": "小島貓從門後探出來，看「門」。"
+  },
+  {
+    "id": "scene:mun:life:2",
+    "text": "小島貓走近「門」的圖。"
+  },
+  {
+    "id": "scene:mun:life:3",
+    "text": "小島貓揮手，和「門」一起玩。"
+  },
+  {
+    "id": "char:zau",
+    "text": "舟"
+  },
+  {
+    "id": "sentence:zau",
+    "text": "舟在水上輕輕搖。"
+  },
+  {
+    "id": "scene:zau:morph:0",
+    "text": "像一艘小船。"
+  },
+  {
+    "id": "scene:zau:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:zau:morph:2",
+    "text": "現在寫的「舟」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:zau:life:0",
+    "text": "小島貓站在草地上，看著「舟」。"
+  },
+  {
+    "id": "scene:zau:life:1",
+    "text": "小島貓走到外頭，旁邊是「舟」的圖。"
+  },
+  {
+    "id": "scene:zau:life:2",
+    "text": "小島貓揮手，和「舟」一起玩。"
+  },
+  {
+    "id": "scene:zau:life:3",
+    "text": "小島貓走近「舟」的圖。"
+  },
+  {
+    "id": "char:ce",
+    "text": "車"
+  },
+  {
+    "id": "sentence:ce",
+    "text": "車從門前開過。"
+  },
+  {
+    "id": "scene:ce:morph:0",
+    "text": "像一輛從上看的車子，有兩個輪。"
+  },
+  {
+    "id": "scene:ce:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ce:morph:2",
+    "text": "現在寫的「車」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ce:life:0",
+    "text": "小島貓走到外頭，旁邊是「車」的圖。"
+  },
+  {
+    "id": "scene:ce:life:1",
+    "text": "小島貓揮手，和「車」一起玩。"
+  },
+  {
+    "id": "scene:ce:life:2",
+    "text": "小島貓走近「車」的圖。"
+  },
+  {
+    "id": "scene:ce:life:3",
+    "text": "小島貓在屋子裡，看著「車」。"
+  },
+  {
+    "id": "char:dou",
+    "text": "刀"
+  },
+  {
+    "id": "sentence:dou",
+    "text": "用刀切水果要小心。"
+  },
+  {
+    "id": "scene:dou:morph:0",
+    "text": "像一把有柄的刀。"
+  },
+  {
+    "id": "scene:dou:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:dou:morph:2",
+    "text": "現在寫的「刀」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:dou:life:0",
+    "text": "小島貓在屋子裡，看著「刀」。"
+  },
+  {
+    "id": "scene:dou:life:1",
+    "text": "小島貓走近「刀」的圖。"
+  },
+  {
+    "id": "scene:dou:life:2",
+    "text": "小島貓揮手，和「刀」一起玩。"
+  },
+  {
+    "id": "scene:dou:life:3",
+    "text": "小島貓走到外頭，旁邊是「刀」的圖。"
+  },
+  {
+    "id": "char:gung",
+    "text": "弓"
+  },
+  {
+    "id": "sentence:gung",
+    "text": "他把弓輕輕拉開。"
+  },
+  {
+    "id": "scene:gung:morph:0",
+    "text": "像一把拉開的弓。"
+  },
+  {
+    "id": "scene:gung:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:gung:morph:2",
+    "text": "現在寫的「弓」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:gung:life:0",
+    "text": "小島貓揮手，和「弓」一起玩。"
+  },
+  {
+    "id": "scene:gung:life:1",
+    "text": "小島貓走到外頭，旁邊是「弓」的圖。"
+  },
+  {
+    "id": "scene:gung:life:2",
+    "text": "小島貓走近「弓」的圖。"
+  },
+  {
+    "id": "scene:gung:life:3",
+    "text": "小島貓在屋子裡，看著「弓」。"
+  },
+  {
+    "id": "char:zeng",
+    "text": "井"
+  },
+  {
+    "id": "sentence:zeng",
+    "text": "古時候從井裡打水。"
+  },
+  {
+    "id": "scene:zeng:morph:0",
+    "text": "像井口的方格子。"
+  },
+  {
+    "id": "scene:zeng:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:zeng:morph:2",
+    "text": "現在寫的「井」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:zeng:life:0",
+    "text": "小島貓走到外頭，旁邊是「井」的圖。"
+  },
+  {
+    "id": "scene:zeng:life:1",
+    "text": "小島貓走近「井」的圖。"
+  },
+  {
+    "id": "scene:zeng:life:2",
+    "text": "小島貓從門後探出來，看「井」。"
+  },
+  {
+    "id": "scene:zeng:life:3",
+    "text": "小島貓在屋子裡，看著「井」。"
+  },
+  {
+    "id": "char:wo",
+    "text": "禾"
+  },
+  {
+    "id": "sentence:wo",
+    "text": "禾在田裡隨風搖。"
+  },
+  {
+    "id": "scene:wo:morph:0",
+    "text": "像一株穗頭下垂的禾苗。"
+  },
+  {
+    "id": "scene:wo:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:wo:morph:2",
+    "text": "現在寫的「禾」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:wo:life:0",
+    "text": "小島貓站在草地上，看著「禾」。"
+  },
+  {
+    "id": "scene:wo:life:1",
+    "text": "小島貓走到外頭，旁邊是「禾」的圖。"
+  },
+  {
+    "id": "scene:wo:life:2",
+    "text": "小島貓走近「禾」的圖。"
+  },
+  {
+    "id": "scene:wo:life:3",
+    "text": "小島貓在屋子裡，看著「禾」。"
+  },
+  {
+    "id": "char:bui",
+    "text": "貝"
+  },
+  {
+    "id": "sentence:bui",
+    "text": "沙灘上有漂亮的貝殼。"
+  },
+  {
+    "id": "scene:bui:morph:0",
+    "text": "像一枚海貝。"
+  },
+  {
+    "id": "scene:bui:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:bui:morph:2",
+    "text": "現在寫的「貝」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:bui:life:0",
+    "text": "小島貓走到外頭，旁邊是「貝」的圖。"
+  },
+  {
+    "id": "scene:bui:life:1",
+    "text": "小島貓走近「貝」的圖。"
+  },
+  {
+    "id": "scene:bui:life:2",
+    "text": "小島貓揮手，和「貝」一起玩。"
+  },
+  {
+    "id": "scene:bui:life:3",
+    "text": "小島貓在屋子裡，看著「貝」。"
+  },
+  {
+    "id": "char:ji-clothes",
+    "text": "衣"
+  },
+  {
+    "id": "sentence:ji-clothes",
+    "text": "天氣冷了，穿上衣服。"
+  },
+  {
+    "id": "scene:ji-clothes:morph:0",
+    "text": "像一件上衣。"
+  },
+  {
+    "id": "scene:ji-clothes:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:ji-clothes:morph:2",
+    "text": "現在寫的「衣」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:ji-clothes:life:0",
+    "text": "小島貓在屋子裡，看著「衣」。"
+  },
+  {
+    "id": "scene:ji-clothes:life:1",
+    "text": "小島貓走近「衣」的圖。"
+  },
+  {
+    "id": "scene:ji-clothes:life:2",
+    "text": "小島貓揮手，和「衣」一起玩。"
+  },
+  {
+    "id": "scene:ji-clothes:life:3",
+    "text": "小島貓走到外頭，旁邊是「衣」的圖。"
+  },
+  {
+    "id": "char:zuk-bamboo",
+    "text": "竹"
+  },
+  {
+    "id": "sentence:zuk-bamboo",
+    "text": "熊貓喜歡吃竹葉。"
+  },
+  {
+    "id": "scene:zuk-bamboo:morph:0",
+    "text": "像兩竿並立的竹子。"
+  },
+  {
+    "id": "scene:zuk-bamboo:morph:1",
+    "text": "古人把這幅圖寫成較簡單的記號，慢慢變成古文字。"
+  },
+  {
+    "id": "scene:zuk-bamboo:morph:2",
+    "text": "現在寫的「竹」，就是我們今天要認的字。"
+  },
+  {
+    "id": "scene:zuk-bamboo:life:0",
+    "text": "小島貓站在草地上，看著「竹」。"
+  },
+  {
+    "id": "scene:zuk-bamboo:life:1",
+    "text": "小島貓走到外頭，旁邊是「竹」的圖。"
+  },
+  {
+    "id": "scene:zuk-bamboo:life:2",
+    "text": "小島貓走近「竹」的圖。"
+  },
+  {
+    "id": "scene:zuk-bamboo:life:3",
+    "text": "小島貓揮手，和「竹」一起玩。"
+  },
+  {
+    "id": "word:日月",
+    "text": "日月"
+  },
+  {
+    "id": "word:山水",
+    "text": "山水"
+  },
+  {
+    "id": "word:雨水",
+    "text": "雨水"
+  },
+  {
+    "id": "word:水田",
+    "text": "水田"
+  },
+  {
+    "id": "word:山川",
+    "text": "山川"
+  },
+  {
+    "id": "word:人口",
+    "text": "人口"
+  },
+  {
+    "id": "word:門口",
+    "text": "門口"
+  },
+  {
+    "id": "word:手足",
+    "text": "手足"
+  },
+  {
+    "id": "word:耳目",
+    "text": "耳目"
+  },
+  {
+    "id": "word:木馬",
+    "text": "木馬"
+  },
+  {
+    "id": "word:火車",
+    "text": "火車"
+  },
+  {
+    "id": "word:羊毛",
+    "text": "羊毛"
+  },
+  {
+    "id": "word:水牛",
+    "text": "水牛"
+  },
+  {
+    "id": "word:犬牙",
+    "text": "犬牙"
+  },
+  {
+    "id": "word:舟車",
+    "text": "舟車"
+  },
+  {
+    "id": "word:刀口",
+    "text": "刀口"
+  },
+  {
+    "id": "word:水井",
+    "text": "水井"
+  },
+  {
+    "id": "word:毛衣",
+    "text": "毛衣"
+  },
+  {
+    "id": "word:竹木",
+    "text": "竹木"
+  },
+  {
+    "id": "word:木石",
+    "text": "木石"
+  },
+  {
+    "id": "word:火石",
+    "text": "火石"
+  },
+  {
+    "id": "word:木門",
+    "text": "木門"
+  },
+  {
+    "id": "word:禾田",
+    "text": "禾田"
+  },
+  {
+    "id": "word:馬牛",
+    "text": "馬牛"
+  }
+]

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   ...(process.env.NODE_ENV === "production" ? { output: "export" as const } : {}),
   images: { unoptimized: true },
   trailingSlash: true,
+  env: { BASE_PATH: basePath },
   ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   turbopack: {
     rules: {

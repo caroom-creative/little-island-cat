@@ -38,8 +38,17 @@ function write(state: ProgressState) {
   emit();
 }
 
+export function useHydrated() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
 export function useProgress() {
   const state = useSyncExternalStore(subscribe, loadProgress, () => EMPTY);
+  const hydrated = useHydrated();
 
   const update = useCallback((fn: (s: ProgressState) => ProgressState) => {
     write(fn(loadProgress()));
@@ -47,6 +56,7 @@ export function useProgress() {
 
   return {
     state,
+    hydrated,
     mark: (id: string, step: LessonStep) => update((s) => markStep(s, id, step)),
     completeDaily: (item: string) => update((s) => markDailyItem(ensureDaily(s), item)),
     winBingo: () => update((s) => addBingoWin(s)),

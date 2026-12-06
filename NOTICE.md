@@ -13,7 +13,7 @@
 - 來源：[hanzi-writer-data](https://www.npmjs.com/package/hanzi-writer-data)（Make Me a Hanzi／Arphic）
 - 授權：Arphic Public License（見 `ARPHICPL.TXT`）
 - 用法：40 字 JSON 內嵌於 `src/data/strokes/`，正式版不打 CDN
-- 筆順依中國大陸規範，與台灣／香港手寫教學或有差異，家長頁有說明
+- 寫字課跟香港小學筆順。外形 JSON 來自 Make Me a Hanzi；多數象形字港陸順序相同，有差異的會改次序。港台衝突跟香港。
 
 ## 象形分類
 
