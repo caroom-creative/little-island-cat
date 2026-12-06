@@ -63,7 +63,7 @@ export function IslandCat({
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 128 128" className={className} role="img" aria-label="字島">
+    <svg viewBox="0 0 128 128" className={className} role="img" aria-label="繁字島 TC Island">
       <circle cx="64" cy="64" r="60" fill="#2EC4B6" stroke={LINE} strokeWidth="6" />
       <circle cx="64" cy="64" r="50" fill="#FFE566" stroke={LINE} strokeWidth="5" />
       <path
@@ -109,13 +109,13 @@ export function BrandLockup({
     <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
       <LogoMark className={compact ? "h-11 w-11" : "h-14 w-14"} />
       <span className="leading-tight">
-        <span className="block font-black tracking-tight text-teal-950" style={{ fontSize: compact ? "1.35rem" : "1.7rem" }}>
-          字島
+        <span className="block font-black tracking-tight text-teal-950" style={{ fontSize: compact ? "1.25rem" : "1.7rem" }}>
+          繁字島
         </span>
         {!compact ? (
-          <span className="hidden text-xs font-bold text-teal-700 sm:block">Zi Island</span>
+          <span className="hidden text-xs font-bold text-teal-700 sm:block">TC Island</span>
         ) : (
-          <span className="hidden text-[11px] font-bold text-teal-700 sm:block">Zi Island · 小島貓</span>
+          <span className="hidden text-[11px] font-bold text-teal-700 sm:block">TC Island · 小島貓</span>
         )}
       </span>
     </span>

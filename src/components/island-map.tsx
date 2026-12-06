@@ -19,7 +19,7 @@ export function IslandMap({ islandId }: { islandId: IslandId }) {
     <div className="flex flex-col gap-5">
       <div>
         <Link href="/" className="text-sm font-semibold text-teal-800">
-          ← 回字島
+          ← 回繁字島
         </Link>
         <h1 className="mt-2 text-4xl font-black text-teal-950">
           {island.emoji} {island.title}

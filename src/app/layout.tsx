@@ -16,7 +16,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "字島 Zi Island",
+  title: "繁字島 TC Island",
   description: "跟小島貓學繁體書面語：象形卡通、粵拼、英文、粵語朗讀、米字格寫字。",
 };
 
