@@ -1,6 +1,8 @@
 # 繁字貓島 · Little Island Cat
 
-海外／heritage 小孩學**繁體書面語**的識字遊戲，網址 [littleislandcat.com](https://littleislandcat.com)。吉祥物是黃貓**小島貓**，畫面是幼兒動畫風格（圓形、粗線條、明亮色塊）。象形卡通、粵拼、英文、粵語朗讀、米字格寫字。沒有普通話、沒有簡體、沒有帳號。
+海外／heritage 小孩學**繁體書面語**的識字遊戲，網址 [littleislandcat.com](https://littleislandcat.com)。吉祥物是黃貓**小島貓**。畫面跟 **Little Nature World** 主題：柔和 3D 玩具形、mint／sky／lemon 底、白色圓角卡片、陽光色主按鈕。象形卡通、粵拼、英文、粵語朗讀、米字格寫字。沒有普通話、沒有簡體、沒有帳號。
+
+視覺與互動規範見 [docs/little-nature-world-ui.md](./docs/little-nature-world-ui.md)。之後改 UI 請先讀 `.cursor/skills/little-nature-world/SKILL.md`。
 
 ## 小孩怎麼玩
 

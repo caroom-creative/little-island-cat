@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
 import type { CharacterLesson } from "@/data/types";
 import { ISLANDS } from "@/data/islands";
 import { SceneReel } from "./pictograph/scene-reel";
@@ -18,6 +17,9 @@ import {
   subscribeLessonCursor,
   type ReelAct,
 } from "@/lib/lesson-cursor";
+import { BackLink, Celebrate, NatureCta, NatureQuiet } from "./nature";
+import { Pictograph } from "./pictograph/glyphs";
+import { cn } from "@/lib/utils";
 
 const STEPS = [
   { id: "morph", label: "象形" },
@@ -37,6 +39,8 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
   const stars = state?.stars[lesson.id] ?? 0;
   const learned = state ? isLessonComplete(state, lesson.id) : false;
   const wrote = Boolean(state?.steps[lesson.id]?.write);
+  const cardDone = Boolean(state?.steps[lesson.id]?.card);
+  const morphDone = Boolean(state?.steps[lesson.id]?.morph);
 
   function update(patch: Partial<typeof cursor>) {
     saveLessonCursor(lesson.id, { ...loadLessonCursor(lesson.id), ...patch });
@@ -45,32 +49,37 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-3">
-        <Link
-          href={`/island/${lesson.island}`}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-teal-800"
-        >
-          ← {island?.title}
-        </Link>
-        <h1 className="font-serif text-4xl text-teal-950">{lesson.char}</h1>
-        <span className="font-mono text-teal-700">{lesson.jyutping}</span>
-        <span className="text-stone-600">{lesson.english}</span>
+        <BackLink href={`/island/${lesson.island}`}>{island?.title}</BackLink>
+        <div className="w-14">
+          <Pictograph char={lesson.char} />
+        </div>
+        <h1 className="font-serif text-4xl text-ink">{lesson.char}</h1>
+        <span className="font-heading font-mono text-mute">{lesson.jyutping}</span>
+        <span className="text-mute">{lesson.english}</span>
         <StarsRow n={hydrated ? stars : 0} />
-        {learned ? <span className="rounded-full bg-emerald-200 px-3 py-1 text-sm font-bold text-emerald-900">已學會</span> : null}
+        {learned ? <span className="rounded-full bg-mint px-3 py-1 text-sm font-bold text-ink">已學會</span> : null}
       </div>
-      <div className="flex gap-2">
-        {STEPS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => update({ step: s.id })}
-            className={`min-h-11 rounded-full px-4 text-sm font-bold ${
-              cursor.step === s.id ? "bg-teal-800 text-white" : "bg-white text-teal-800"
-            }`}
-          >
-            {s.label}
-            {state?.steps[lesson.id]?.[s.id] ? " ✓" : ""}
-          </button>
-        ))}
+
+      <div className="flex gap-2" aria-label="課堂步驟">
+        {STEPS.map((s, i) => {
+          const active = cursor.step === s.id;
+          const done = Boolean(state?.steps[lesson.id]?.[s.id]);
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => update({ step: s.id })}
+              className={cn(
+                "min-h-11 flex-1 rounded-full px-3 text-sm font-extrabold sm:flex-none sm:px-4",
+                active ? "bg-sun text-ink shadow-[0_6px_16px_rgba(255,212,59,0.35)]" : "bg-white text-ink/70",
+              )}
+            >
+              {i + 1} {s.label}
+              {s.id === "write" ? "（可選）" : ""}
+              {done ? " ✓" : ""}
+            </button>
+          );
+        })}
       </div>
 
       {cursor.step === "morph" ? (
@@ -97,33 +106,28 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
             }}
           />
           {learned ? (
-            <div className="flex flex-col items-center gap-3 rounded-3xl bg-amber-100 p-5">
+            <Celebrate>
               <IslandCat className="h-20 w-20" waving />
-              <p className="text-xl font-black text-teal-950">這個字學會了！</p>
-              <p className="text-sm font-bold text-teal-800">寫字可以再加一顆星，不是必須的。</p>
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href={`/island/${lesson.island}`}
-                  className="inline-flex h-11 items-center rounded-2xl bg-teal-700 px-4 font-medium text-white hover:bg-teal-800"
-                >
-                  回島上
-                </Link>
-                <button
-                  type="button"
-                  className="inline-flex h-11 items-center rounded-2xl border border-teal-200 bg-white px-4 font-medium text-teal-900"
-                  onClick={() => update({ step: "write" })}
-                >
-                  去寫字，加一星
-                </button>
+              <p className="text-xl font-extrabold text-ink">這個字學會了！</p>
+              <p className="text-sm font-bold text-ink/70">寫字可以再加一顆星，不是必須的。</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <NatureQuiet href={`/island/${lesson.island}`}>回島上</NatureQuiet>
+                <NatureCta onClick={() => update({ step: "write" })}>去寫字，加一星</NatureCta>
               </div>
-            </div>
+            </Celebrate>
+          ) : cardDone && !morphDone ? (
+            <Celebrate>
+              <p className="text-lg font-extrabold text-ink">認字好了。</p>
+              <p className="text-sm font-bold text-ink/70">看完象形，這個字才算學會。</p>
+              <NatureCta onClick={() => update({ step: "morph" })}>去看象形</NatureCta>
+            </Celebrate>
           ) : null}
         </div>
       ) : null}
       {cursor.step === "write" ? (
-        <div className="rounded-[2rem] bg-white p-6 shadow-sm">
-          <p className="mb-2 text-center text-teal-800">在米字格裡寫「{lesson.char}」</p>
-          <p className="mb-4 text-center text-sm font-bold text-teal-700">跟香港小學筆順寫。寫好了可以加一顆星。</p>
+        <div className="nature-card p-6">
+          <p className="mb-2 text-center font-bold text-ink">在米字格裡寫「{lesson.char}」</p>
+          <p className="mb-4 text-center text-sm font-bold text-mute">跟香港小學筆順寫。寫好了可以加一顆星。</p>
           <Tianzige
             char={lesson.char}
             onComplete={() => {
@@ -131,17 +135,14 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
             }}
           />
           {wrote ? (
-            <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-amber-100 p-5">
-              <IslandCat className="h-20 w-20" waving />
-              <p className="text-xl font-black text-teal-950">
-                {stars >= 3 ? "寫好了，3 星！" : "寫好了。象形和認字完成後，這顆星才算第三星。"}
-              </p>
-              <Link
-                href={`/island/${lesson.island}`}
-                className="inline-flex h-11 items-center rounded-2xl bg-teal-700 px-4 font-medium text-white hover:bg-teal-800"
-              >
-                回島上
-              </Link>
+            <div className="mt-6">
+              <Celebrate>
+                <IslandCat className="h-20 w-20" waving />
+                <p className="text-xl font-extrabold text-ink">
+                  {stars >= 3 ? "寫好了，3 星！" : "寫好了。象形和認字完成後，這顆星才算第三星。"}
+                </p>
+                <NatureCta href={`/island/${lesson.island}`}>回島上</NatureCta>
+              </Celebrate>
             </div>
           ) : null}
         </div>

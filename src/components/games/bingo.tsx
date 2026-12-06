@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { CLOSED_WORDS } from "@/data/bingo";
-import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
 import { useHydrated, useProgress } from "@/lib/use-progress";
+import { Celebrate, NatureCta, NatureQuiet, PageHeader } from "@/components/nature";
 
 function shuffle<T>(arr: T[], random = Math.random) {
   const copy = [...arr];
@@ -85,11 +85,8 @@ export function BingoBoard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-3xl font-black text-teal-950">字字雙連</h1>
-        <p className="text-teal-700">Connect two characters that make a word.</p>
-      </div>
-      <p className="text-lg text-teal-900">{message}</p>
+      <PageHeader title="字字雙連" english="Connect two characters that make a word." />
+      <p className="text-lg font-bold text-ink">{message}</p>
       <div className="grid grid-cols-4 gap-2 md:gap-3">
         {tiles.map((ch, i) => {
           const active = picked.includes(i);
@@ -99,12 +96,8 @@ export function BingoBoard() {
               key={`${ch}-${i}`}
               type="button"
               onClick={() => tap(i)}
-              className={`aspect-square min-h-11 rounded-3xl font-serif text-4xl md:text-5xl ${
-                taken
-                  ? "bg-emerald-200 text-emerald-900"
-                  : active
-                    ? "bg-amber-300 text-teal-950"
-                    : "bg-white text-teal-950 shadow-sm"
+              className={`nature-card aspect-square min-h-11 font-serif text-4xl text-ink transition duration-200 active:scale-[0.98] md:text-5xl ${
+                taken ? "bg-mint" : active ? "bg-sun" : "bg-white"
               }`}
             >
               {ch}
@@ -116,41 +109,34 @@ export function BingoBoard() {
         {pairs.map((w) => (
           <span
             key={w.text}
-            className={`rounded-full px-3 py-1 text-sm ${found.includes(w.text) ? "bg-emerald-200 text-emerald-900" : "bg-white text-teal-800"}`}
+            className={`rounded-full px-3 py-1 text-sm font-bold ${found.includes(w.text) ? "bg-mint text-ink" : "bg-white text-mute"}`}
           >
             {found.includes(w.text) ? `${w.text} · ${w.english}` : "？？"}
           </span>
         ))}
       </div>
       {won ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-amber-200 p-4">
-          <p className="font-bold text-teal-950">全部連上了！這局算一場雙連勝。</p>
-          {speakWord ? (
-            <SpeakButton text={speakWord} clip={`word:${speakWord}`} />
-          ) : null}
-          {speakIndex < found.length - 1 ? (
-            <Button
-              variant="outline"
-              className="h-11 rounded-2xl"
-              onClick={() => setSpeakIndex((n) => n + 1)}
+        <Celebrate>
+          <p className="font-extrabold text-ink">全部連上了！這局算一場雙連勝。</p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {speakWord ? <SpeakButton text={speakWord} clip={`word:${speakWord}`} /> : null}
+            {speakIndex < found.length - 1 ? (
+              <NatureQuiet onClick={() => setSpeakIndex((n) => n + 1)}>下一個詞</NatureQuiet>
+            ) : null}
+            <NatureCta
+              onClick={() => {
+                setDeal(deal());
+                setPicked([]);
+                setFound([]);
+                setClaimed([]);
+                setSpeakIndex(0);
+                setMessage("點兩個字，組成一個詞。");
+              }}
             >
-              下一個詞
-            </Button>
-          ) : null}
-          <Button
-            className="h-11 rounded-2xl bg-teal-700 text-white hover:bg-teal-800"
-            onClick={() => {
-              setDeal(deal());
-              setPicked([]);
-              setFound([]);
-              setClaimed([]);
-              setSpeakIndex(0);
-              setMessage("點兩個字，組成一個詞。");
-            }}
-          >
-            再來一局
-          </Button>
-        </div>
+              再來一局
+            </NatureCta>
+          </div>
+        </Celebrate>
       ) : null}
     </div>
   );

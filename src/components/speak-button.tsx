@@ -41,7 +41,7 @@ export function SpeakButton({
       type="button"
       variant="secondary"
       data-text={text}
-      className="h-11 min-w-11 shrink-0 rounded-full bg-amber-200 px-3 text-amber-950 hover:bg-amber-300 disabled:opacity-70"
+      className="h-11 min-w-11 shrink-0 rounded-full bg-water px-3 font-bold text-ink hover:bg-water/80 disabled:opacity-70"
       onClick={play}
       aria-label={label}
       aria-live="polite"

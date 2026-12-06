@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { CHARACTERS } from "@/data/characters";
 import { Pictograph } from "@/components/pictograph/glyphs";
-import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
+import { Chip, NatureCta, PageHeader } from "@/components/nature";
+import { cn } from "@/lib/utils";
 
 function pickRound(exclude?: string, random = Math.random) {
   const pool = CHARACTERS.filter((c) => c.id !== exclude);
@@ -38,18 +39,17 @@ export function PictographMatch() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-end justify-between">
+      <div className="flex items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-black text-teal-950">看圖識字</h1>
-          <p className="text-teal-700">Match the pictograph to the character.</p>
-          <p className="mt-1 text-sm font-bold text-teal-800">本局星星只是練習分數，不會加到島上的星。</p>
+          <PageHeader title="看圖識字" english="Match the pictograph to the character." />
+          <p className="mt-1 text-sm font-bold text-mute">本局星星只是練習分數，不會加到島上的星。</p>
         </div>
-        <p className="rounded-full bg-white px-4 py-2 font-bold text-teal-800">本局 {score}</p>
+        <Chip>本局 {score}</Chip>
       </div>
       <div className="mx-auto w-full max-w-sm">
         <Pictograph char={round.answer.char} />
       </div>
-      <p className="text-center text-lg text-teal-900">{feedback}</p>
+      <p className="text-center text-lg font-bold text-ink">{feedback}</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {round.options.map((opt) => {
           const state =
@@ -69,13 +69,11 @@ export function PictographMatch() {
                 setPicked(opt.id);
                 if (opt.id === round.answer.id) setScore((n) => n + 1);
               }}
-              className={`min-h-11 rounded-3xl border-4 bg-white py-6 font-serif text-5xl transition ${
-                state === "right"
-                  ? "border-emerald-400 bg-emerald-50"
-                  : state === "wrong"
-                    ? "border-rose-400 bg-rose-50"
-                    : "border-transparent hover:border-teal-200"
-              }`}
+              className={cn(
+                "nature-card min-h-11 py-6 font-serif text-5xl text-ink transition duration-200 active:scale-[0.98]",
+                state === "right" && "bg-mint ring-4 ring-leaf",
+                state === "wrong" && "bg-peach ring-4 ring-flame",
+              )}
             >
               {opt.char}
             </button>
@@ -85,17 +83,16 @@ export function PictographMatch() {
       {done ? (
         <div className="flex flex-wrap items-center justify-center gap-3">
           <SpeakButton text={round.answer.char} clip={`char:${round.answer.id}`} />
-          <p className="font-mono text-teal-800">{round.answer.jyutping}</p>
-          <p className="text-teal-700">{round.answer.english}</p>
-          <Button
-            className="h-11 rounded-2xl bg-teal-700 px-5 text-white hover:bg-teal-800"
+          <p className="font-heading font-mono text-mute">{round.answer.jyutping}</p>
+          <p className="text-mute">{round.answer.english}</p>
+          <NatureCta
             onClick={() => {
               setRound(pickRound(round.answer.id));
               setPicked(null);
             }}
           >
             下一題
-          </Button>
+          </NatureCta>
         </div>
       ) : null}
     </div>

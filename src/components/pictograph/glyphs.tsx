@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-const LINE = "#2A1F14";
+const LINE = "#1F6B5E";
 
 function Frame({
   children,
@@ -13,25 +13,30 @@ function Frame({
 }) {
   return (
     <svg viewBox="0 0 200 200" className={className} role="presentation" aria-hidden>
-      <rect x="5" y="5" width="190" height="190" rx="40" fill={bg} stroke={LINE} strokeWidth="8" />
+      <rect x="8" y="12" width="184" height="180" rx="52" fill="#073D36" opacity="0.07" />
+      <rect x="4" y="4" width="192" height="192" rx="50" fill={bg} />
+      <rect x="4" y="4" width="192" height="192" rx="50" fill="none" stroke="#fff" strokeWidth="5" opacity="0.55" />
+      <ellipse cx="78" cy="36" rx="54" ry="22" fill="#fff" opacity="0.28" />
       {children}
     </svg>
   );
 }
 
 function Shine({ cx, cy, rx = 18, ry = 10 }: { cx: number; cy: number; rx?: number; ry?: number }) {
-  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" opacity="0.35" />;
+  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" opacity="0.45" />;
 }
 
 function Eyes({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <circle cx="-14" cy="0" r="11" fill="#fff" stroke={LINE} strokeWidth="3.2" />
-      <circle cx="14" cy="0" r="11" fill="#fff" stroke={LINE} strokeWidth="3.2" />
-      <circle cx="-13" cy="2" r="6" fill={LINE} />
-      <circle cx="15" cy="2" r="6" fill={LINE} />
+      <circle cx="-14" cy="0" r="11" fill="#fff" />
+      <circle cx="14" cy="0" r="11" fill="#fff" />
+      <circle cx="-13" cy="2" r="6" fill="#073D36" />
+      <circle cx="15" cy="2" r="6" fill="#073D36" />
       <circle cx="-10" cy="-1" r="2.2" fill="#fff" />
       <circle cx="18" cy="-1" r="2.2" fill="#fff" />
+      <ellipse cx="-22" cy="10" rx="6" ry="3.2" fill="#F8C6AE" opacity="0.9" />
+      <ellipse cx="22" cy="10" rx="6" ry="3.2" fill="#F8C6AE" opacity="0.9" />
     </g>
   );
 }
@@ -535,16 +540,11 @@ function glyph(char: string) {
 export function BronzeGlyph({ char, className }: { char: string; className?: string }) {
   return (
     <svg viewBox="0 0 200 200" className={className} role="img" aria-label={`古文字「${char}」`}>
-      <rect x="5" y="5" width="190" height="190" rx="40" fill="#6B3F1D" stroke={LINE} strokeWidth="8" />
-      <text
-        x="100"
-        y="132"
-        textAnchor="middle"
-        fontSize="108"
-        fill="#FFE566"
-        fontFamily="serif"
-        style={{ paintOrder: "stroke", stroke: "#2A1F14", strokeWidth: 6 }}
-      >
+      <rect x="8" y="12" width="184" height="180" rx="52" fill="#073D36" opacity="0.08" />
+      <rect x="4" y="4" width="192" height="192" rx="50" fill="#8B5A32" />
+      <rect x="4" y="4" width="192" height="192" rx="50" fill="none" stroke="#fff" strokeWidth="5" opacity="0.35" />
+      <ellipse cx="78" cy="36" rx="54" ry="22" fill="#fff" opacity="0.18" />
+      <text x="100" y="132" textAnchor="middle" fontSize="108" fill="#FFF09A" fontFamily="serif">
         {char}
       </text>
     </svg>

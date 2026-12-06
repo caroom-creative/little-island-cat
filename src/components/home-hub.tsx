@@ -5,10 +5,17 @@ import Link from "next/link";
 import { ISLANDS } from "@/data/islands";
 import { CHARACTERS } from "@/data/characters";
 import { useProgress } from "@/lib/use-progress";
-import { IslandCat, LogoMark } from "./mascot";
+import { IslandCat } from "./mascot";
 import { hasAnyProgress, islandStars, nextLessonId, totalStars } from "@/lib/progress";
 import { StarsRow } from "./stars-row";
 import { Pictograph } from "./pictograph/glyphs";
+import { Chip, LeafBar, NatureCard, NatureCta } from "./nature";
+
+const PLAY = [
+  { href: "/play/daily", title: "每日三字加一詞", english: "Three characters + one word" },
+  { href: "/play/match", title: "看圖識字", english: "Match pictograph to character" },
+  { href: "/play/bingo", title: "字字雙連", english: "Connect two characters" },
+];
 
 export function HomeHub() {
   const { state, hydrated } = useProgress();
@@ -20,37 +27,29 @@ export function HomeHub() {
   const scroller = useRef<HTMLDivElement>(null);
 
   function scrollChars(dir: 1 | -1) {
-    scroller.current?.scrollBy({ left: dir * 160, behavior: "smooth" });
+    scroller.current?.scrollBy({ left: dir * 168, behavior: "smooth" });
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="grid items-center gap-4 rounded-[2rem] border-4 border-[#2A1F14] bg-[#FFE566] p-6 text-[#2A1F14] shadow-[8px_8px_0_#2A1F14] md:grid-cols-[1fr_auto] md:p-8">
+      <section className="nature-card overflow-hidden bg-linear-to-br from-sky via-white to-lemon p-6 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-6 md:p-8">
         <div>
-          <div className="mb-3 flex items-center gap-3">
-            <LogoMark className="h-16 w-16 md:h-20 md:w-20" />
-            <p className="text-sm font-black tracking-wide text-teal-800">海外小孩的繁字貓島</p>
-          </div>
-          <h1 className="mt-1 text-4xl font-black md:text-5xl">跟小島貓學四十個象形字</h1>
-          <p className="mt-2 max-w-xl text-lg font-medium text-teal-900">
-            書面語、英文、粵拼。聽粵語讀書面語。沒有普通話，沒有簡體。
-          </p>
-          <p className="mt-2 max-w-xl text-sm font-bold text-teal-800">
-            進度只存在這部裝置的瀏覽器裡。沒有帳號；清資料或換機就會沒有。
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Link
-              href={`/learn/${next.id}`}
-              className="inline-flex h-12 min-w-11 items-center rounded-full border-4 border-[#2A1F14] bg-[#FF8FAB] px-5 text-lg font-black text-[#2A1F14] shadow-[4px_4px_0_#2A1F14]"
-            >
-              {started ? `繼續學「${next.char}」` : `開始學「${next.char}」`}
-            </Link>
-            <p className="text-sm font-bold text-teal-900">
-              星星 {stars === null ? "—" : stars}／120 · 連續 {streak === null ? "—" : streak} 天
-            </p>
+          <p className="text-sm font-bold tracking-wide text-ink/70">海外小孩的繁字貓島</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-5xl">跟小島貓學四十個象形字</h1>
+          <p className="mt-2 max-w-xl text-base font-medium text-ink/80 md:text-lg">書面語、英文、粵拼。聽粵語讀書面語。沒有普通話，沒有簡體。</p>
+          <p className="mt-2 hidden max-w-xl text-sm font-bold text-mute sm:block">進度只存在這部裝置的瀏覽器裡。沒有帳號；清資料或換機就會沒有。</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <NatureCta href={`/learn/${next.id}`}>{started ? `繼續學「${next.char}」` : `開始學「${next.char}」`}</NatureCta>
+            <Chip>星星 {stars === null ? "—" : stars}／120</Chip>
+            <Chip>連續 {streak === null ? "—" : streak} 天</Chip>
           </div>
         </div>
-        <IslandCat className="mx-auto h-32 w-32 md:h-44 md:w-44" waving />
+        <div className="mt-4 flex items-end justify-center gap-3 md:mt-0">
+          <div className="w-20 md:w-32">
+            <Pictograph char={next.char} />
+          </div>
+          <IslandCat className="h-20 w-20 md:h-40 md:w-40" waving />
+        </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
@@ -58,68 +57,54 @@ export function HomeHub() {
           const stats = hydrated && state ? islandStars(state, island.id) : { earned: 0, total: 30 };
           const chars = CHARACTERS.filter((c) => c.island === island.id);
           return (
-            <Link
-              key={island.id}
-              href={`/island/${island.id}`}
-              className={`rounded-[2rem] border-4 border-[#2A1F14] bg-linear-to-br ${island.color} p-5 shadow-[6px_6px_0_#2A1F14]`}
-            >
-              <div className="flex items-start justify-between">
+            <NatureCard key={island.id} href={`/island/${island.id}`} className={`bg-linear-to-br ${island.color} p-5`}>
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-3xl">{island.emoji}</p>
-                  <h2 className="text-2xl font-black text-[#2A1F14]">{island.title}</h2>
-                  <p className="text-sm font-bold text-teal-800">{island.titleEn}</p>
+                  <h2 className="text-2xl font-extrabold text-ink">{island.title}</h2>
+                  <p className="font-heading text-sm font-bold text-mute">{island.titleEn}</p>
                 </div>
                 <StarsRow n={hydrated ? Math.min(3, Math.round((stats.earned / stats.total) * 3)) : 0} />
               </div>
-              <p className="mt-3 font-serif text-2xl tracking-widest text-[#2A1F14]/80">
-                {chars.map((c) => c.char).join(" ")}
-              </p>
-              <p className="mt-2 text-sm font-bold text-teal-900">
-                {hydrated ? `${stats.earned}／${stats.total} 星` : "—／30 星"}
-              </p>
-            </Link>
+              <p className="mt-3 font-serif text-2xl tracking-[0.2em] text-ink/80">{chars.map((c) => c.char).join(" ")}</p>
+              <LeafBar value={hydrated ? stats.earned : 0} max={stats.total} />
+              <p className="mt-2 text-sm font-bold text-ink/80">{hydrated ? `${stats.earned}／${stats.total} 星` : "—／30 星"}</p>
+            </NatureCard>
           );
         })}
       </section>
 
       <section className="grid gap-3 md:grid-cols-3">
-        <Link href="/play/daily" className="rounded-3xl border-4 border-[#2A1F14] bg-white p-5 shadow-[4px_4px_0_#2A1F14]">
-          <p className="text-lg font-black text-[#2A1F14]">每日三字加一詞</p>
-          <p className="text-sm font-bold text-teal-700">Three characters + one word</p>
-        </Link>
-        <Link href="/play/match" className="rounded-3xl border-4 border-[#2A1F14] bg-white p-5 shadow-[4px_4px_0_#2A1F14]">
-          <p className="text-lg font-black text-[#2A1F14]">看圖識字</p>
-          <p className="text-sm font-bold text-teal-700">Match pictograph to character</p>
-        </Link>
-        <Link href="/play/bingo" className="rounded-3xl border-4 border-[#2A1F14] bg-white p-5 shadow-[4px_4px_0_#2A1F14]">
-          <p className="text-lg font-black text-[#2A1F14]">字字雙連</p>
-          <p className="text-sm font-bold text-teal-700">Connect two characters</p>
-        </Link>
+        {PLAY.map((item) => (
+          <NatureCard key={item.href} href={item.href} className="p-5">
+            <p className="text-lg font-extrabold text-ink">{item.title}</p>
+            <p className="font-heading text-sm font-bold text-mute">{item.english}</p>
+          </NatureCard>
+        ))}
       </section>
 
-      <section className="rounded-[2rem] border-4 border-[#2A1F14] bg-white p-4 shadow-[4px_4px_0_#2A1F14]">
-        <p className="mb-3 text-sm font-black text-teal-800">四十個字都能看卡通。左右滑，或按兩邊的箭頭。</p>
+      <section className="nature-card p-4">
+        <p className="mb-3 text-sm font-bold text-ink/70">四十個字都能看卡通。左右滑，或按兩邊的箭頭。</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="向左看更多字"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-4 border-[#2A1F14] bg-[#FFE566] text-xl font-black"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink"
             onClick={() => scrollChars(-1)}
           >
             ←
           </button>
-          <div ref={scroller} className="flex gap-3 overflow-x-auto">
+          <div ref={scroller} className="flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
             {CHARACTERS.map((c) => (
-              <Link key={c.id} href={`/learn/${c.id}`} className="w-20 shrink-0 text-center">
+              <Link key={c.id} href={`/learn/${c.id}`} className="w-24 shrink-0 overflow-hidden text-center">
                 <Pictograph char={c.char} />
-                <p className="mt-1 font-serif text-xl">{c.char}</p>
+                <p className="mt-1 font-serif text-2xl text-ink">{c.char}</p>
               </Link>
             ))}
           </div>
           <button
             type="button"
             aria-label="向右看更多字"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-4 border-[#2A1F14] bg-[#FFE566] text-xl font-black"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink"
             onClick={() => scrollChars(1)}
           >
             →

@@ -64,10 +64,10 @@ export function Tianzige({
       width: size,
       height: size,
       padding: 16,
-      strokeColor: "#134e4a",
-      radicalColor: "#0f766e",
-      outlineColor: "#99f6e4",
-      drawingColor: "#0f766e",
+      strokeColor: "#073D36",
+      radicalColor: "#21BCEB",
+      outlineColor: "#B4F4D0",
+      drawingColor: "#1F6B5E",
       showCharacter: false,
       showOutline: true,
       showHintAfterMisses: 2,
@@ -88,7 +88,7 @@ export function Tianzige({
       <div className="relative">
         <svg
           viewBox="0 0 320 320"
-          className="pointer-events-none absolute inset-0 size-full text-teal-200"
+          className="pointer-events-none absolute inset-0 size-full text-mint"
           aria-hidden
         >
           <rect x="8" y="8" width="304" height="304" fill="transparent" stroke="currentColor" strokeWidth="4" />
@@ -101,10 +101,10 @@ export function Tianzige({
           aria-label={`米字格寫「${char}」，香港小學筆順，共 ${total} 筆`}
         />
       </div>
-      <p className="text-center text-teal-800" aria-live="polite">
+      <p className="text-center font-bold text-ink" aria-live="polite">
         {playing ? "正在播放筆順" : message}
       </p>
-      <p className="text-sm font-bold text-teal-700">
+      <p className="text-sm font-bold text-mute">
         {strokeNo}/{total} 筆
       </p>
       <div className="flex flex-wrap justify-center gap-2">
