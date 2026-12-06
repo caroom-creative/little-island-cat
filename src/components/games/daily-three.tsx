@@ -8,16 +8,16 @@ import { useProgress } from "@/lib/use-progress";
 import { Pictograph } from "@/components/pictograph/glyphs";
 import { SpeakButton } from "@/components/speak-button";
 import { StarsRow } from "@/components/stars-row";
-import { isLessonComplete } from "@/lib/progress";
+import { hkToday, isLessonComplete } from "@/lib/progress";
 
 export function DailyThree() {
   const { state, hydrated, ensureDaily, completeDaily } = useProgress();
 
   useEffect(() => {
-    if (hydrated && !state.daily) ensureDaily();
-  }, [hydrated, state.daily, ensureDaily]);
+    if (hydrated) ensureDaily();
+  }, [hydrated, ensureDaily]);
 
-  if (!hydrated || !state.daily) {
+  if (!hydrated || !state.daily || state.daily.date !== hkToday()) {
     return (
       <div className="flex flex-col gap-6">
         <h1 className="text-3xl font-black text-teal-950">每日三字加一詞</h1>

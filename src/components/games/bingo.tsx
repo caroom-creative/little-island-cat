@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { CLOSED_WORDS } from "@/data/bingo";
 import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/speak-button";
-import { useProgress } from "@/lib/use-progress";
+import { useHydrated, useProgress } from "@/lib/use-progress";
 
 function shuffle<T>(arr: T[], random = Math.random) {
   const copy = [...arr];
@@ -31,12 +31,17 @@ const FIRST_DEAL = {
 
 export function BingoBoard() {
   const { winBingo } = useProgress();
+  const ready = useHydrated();
   const [{ pairs, tiles }, setDeal] = useState(FIRST_DEAL);
   const [picked, setPicked] = useState<number[]>([]);
   const [found, setFound] = useState<string[]>([]);
   const [claimed, setClaimed] = useState<number[]>([]);
   const [message, setMessage] = useState("點兩個字，組成一個詞。");
   const [speakIndex, setSpeakIndex] = useState(0);
+
+  if (ready && pairs === FIRST_DEAL.pairs) {
+    setDeal(deal());
+  }
 
   const map = useMemo(() => {
     const m = new Map<string, string>();
@@ -69,7 +74,9 @@ export function BingoBoard() {
       }
     } else {
       setMessage("這兩個字還不成詞，再試。");
-      window.setTimeout(() => setPicked([]), 500);
+      window.setTimeout(() => {
+        setPicked((cur) => (cur.length === 2 && cur[0] === next[0] && cur[1] === next[1] ? [] : cur));
+      }, 500);
     }
   }
 

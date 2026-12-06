@@ -14,6 +14,7 @@ import {
   ensureDaily,
   resetProgress,
 } from "./progress";
+import { resetLessonCursors } from "./lesson-cursor";
 
 const EVENT = "zi-island-progress";
 
@@ -58,10 +59,11 @@ export function useProgress() {
     state,
     hydrated,
     mark: (id: string, step: LessonStep) => update((s) => markStep(s, id, step)),
-    completeDaily: (item: string) => update((s) => markDailyItem(ensureDaily(s), item)),
+    completeDaily: (item: string) => update((s) => markDailyItem(s, item)),
     winBingo: () => update((s) => addBingoWin(s)),
     reset: () => {
       resetProgress();
+      resetLessonCursors();
       emit();
     },
     ensureDaily: () => update((s) => ensureDaily(s)),

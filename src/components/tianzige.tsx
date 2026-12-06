@@ -122,6 +122,7 @@ export function Tianzige({
               await w.animateCharacter();
             } finally {
               setPlaying(false);
+              setStrokeNo(0);
               setMessage("按筆順在米字格裡寫。");
               startQuiz.current(w);
             }
@@ -132,9 +133,9 @@ export function Tianzige({
         <Button
           variant="outline"
           className="h-11 rounded-2xl"
-          disabled={hintLeft <= 0 || playing}
+          disabled={hintLeft <= 0 || playing || strokeNo >= total}
           onClick={() => {
-            writer.current?.animateStroke(strokeNo);
+            writer.current?.highlightStroke(strokeNo);
             setHintLeft((n) => Math.max(0, n - 1));
           }}
         >

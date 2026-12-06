@@ -178,7 +178,10 @@ export function ensureDaily(state: ProgressState): ProgressState {
 }
 
 export function markDailyItem(state: ProgressState, item: string): ProgressState {
+  const today = hkToday();
+  const wasToday = state.daily?.date === today;
   const cur = ensureDaily(state);
+  if (!wasToday) return cur;
   if (!cur.daily || cur.daily.done.includes(item)) return cur;
   return touchStreak({ ...cur, daily: { ...cur.daily, done: [...cur.daily.done, item] } });
 }

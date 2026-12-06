@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { CharacterLesson } from "@/data/types";
 import { ISLANDS } from "@/data/islands";
@@ -11,7 +11,13 @@ import { useHydrated, useProgress } from "@/lib/use-progress";
 import { StarsRow } from "./stars-row";
 import { IslandCat } from "./mascot";
 import { isLessonComplete } from "@/lib/progress";
-import { loadLessonCursor, saveLessonCursor, type LessonCursor, type ReelAct } from "@/lib/lesson-cursor";
+import {
+  DEFAULT_CURSOR,
+  loadLessonCursor,
+  saveLessonCursor,
+  subscribeLessonCursor,
+  type ReelAct,
+} from "@/lib/lesson-cursor";
 
 const STEPS = [
   { id: "morph", label: "象形" },
@@ -22,18 +28,18 @@ const STEPS = [
 export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
   const { state, mark } = useProgress();
   const hydrated = useHydrated();
-  const [cursor, setCursor] = useState<LessonCursor>(() => loadLessonCursor(lesson.id));
+  const cursor = useSyncExternalStore(
+    subscribeLessonCursor,
+    () => loadLessonCursor(lesson.id),
+    () => DEFAULT_CURSOR,
+  );
   const island = ISLANDS.find((i) => i.id === lesson.island);
   const stars = state?.stars[lesson.id] ?? 0;
   const learned = state ? isLessonComplete(state, lesson.id) : false;
   const wrote = Boolean(state?.steps[lesson.id]?.write);
 
-  function update(patch: Partial<LessonCursor>) {
-    setCursor((prev) => {
-      const next = { ...prev, ...patch };
-      saveLessonCursor(lesson.id, next);
-      return next;
-    });
+  function update(patch: Partial<typeof cursor>) {
+    saveLessonCursor(lesson.id, { ...loadLessonCursor(lesson.id), ...patch });
   }
 
   return (
@@ -127,7 +133,9 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
           {wrote ? (
             <div className="mt-6 flex flex-col items-center gap-3 rounded-3xl bg-amber-100 p-5">
               <IslandCat className="h-20 w-20" waving />
-              <p className="text-xl font-black text-teal-950">寫好了，3 星！</p>
+              <p className="text-xl font-black text-teal-950">
+                {stars >= 3 ? "寫好了，3 星！" : "寫好了。象形和認字完成後，這顆星才算第三星。"}
+              </p>
               <Link
                 href={`/island/${lesson.island}`}
                 className="inline-flex h-11 items-center rounded-2xl bg-teal-700 px-4 font-medium text-white hover:bg-teal-800"
