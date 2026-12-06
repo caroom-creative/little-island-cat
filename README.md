@@ -1,6 +1,6 @@
-# 繁字島 TC Island
+# 繁字貓島 · Little Island Cat
 
-海外／heritage 小孩學**繁體書面語**的識字遊戲。吉祥物是黃貓**小島貓**，畫面是幼兒動畫風格（圓形、粗線條、明亮色塊）。象形卡通、粵拼、英文、粵語朗讀、米字格寫字。沒有普通話、沒有簡體、沒有帳號。
+海外／heritage 小孩學**繁體書面語**的識字遊戲，網址 [littleislandcat.com](https://littleislandcat.com)。吉祥物是黃貓**小島貓**，畫面是幼兒動畫風格（圓形、粗線條、明亮色塊）。象形卡通、粵拼、英文、粵語朗讀、米字格寫字。沒有普通話、沒有簡體、沒有帳號。
 
 ## 小孩怎麼玩
 
@@ -25,19 +25,22 @@ npm run dev
 
 瀏覽器打開 <http://localhost:4317>。
 
-## 正式版：靜態網站（$0）
+## 正式版：Cloudflare Workers（$0）
 
-這是全客戶端應用，`next build` 會產出 `out/`。
+這是全客戶端應用。`npm run build` 產出 `out/`，再以 Workers Static Assets 掛到 **littleislandcat.com**。
 
-**建議：Cloudflare Pages**
+```bash
+npm run deploy
+```
 
-1. `npm run build`
-2. 把 `out/` 目錄接到 [Cloudflare Pages](https://pages.cloudflare.com/)（靜態檔，不開 Functions）
-3. 免費流量足夠家庭使用
+也可以分開做：
 
-也可以把同一個 `out/` 丟到 [Vercel Hobby](https://vercel.com/docs/plans/hobby)。
+```bash
+npm run build
+npx wrangler deploy
+```
 
-不需要資料庫、不需要 API key。
+免費流量足夠家庭使用。不需要資料庫、不需要 API key。
 
 ## 四十個字
 

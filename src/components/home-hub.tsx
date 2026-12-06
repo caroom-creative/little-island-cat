@@ -21,7 +21,7 @@ export function HomeHub() {
         <div>
           <div className="mb-3 flex items-center gap-3">
             <LogoMark className="h-16 w-16 md:h-20 md:w-20" />
-            <p className="text-sm font-black tracking-wide text-teal-800">海外小孩的繁體識字島</p>
+            <p className="text-sm font-black tracking-wide text-teal-800">海外小孩的繁字貓島</p>
           </div>
           <h1 className="mt-1 text-4xl font-black md:text-5xl">跟小島貓學四十個象形字</h1>
           <p className="mt-2 max-w-xl text-lg font-medium text-teal-900">

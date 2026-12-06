@@ -59,7 +59,7 @@ function glyph(char: string) {
         <Frame bg="#FFF3A3">
           <circle className="animate-rise origin-center" cx="100" cy="96" r="52" fill="#FFB703" stroke={LINE} strokeWidth="7" />
           <circle cx="100" cy="96" r="28" fill="#FFE566" />
-          <Shine cx="82" cy="80" />
+          <Shine cx={82} cy={80} />
           <rect x="28" y="154" width="144" height="22" rx="11" fill="#FF8A3D" stroke={LINE} strokeWidth="5" />
         </Frame>
       );
@@ -76,7 +76,7 @@ function glyph(char: string) {
             stroke={LINE}
             strokeWidth="7"
           />
-          <Shine cx="108" cy="78" rx="12" ry="8" />
+          <Shine cx={108} cy={78} rx={12} ry={8} />
         </Frame>
       );
     case "山":
@@ -122,7 +122,7 @@ function glyph(char: string) {
           <rect x="88" y="96" width="24" height="64" rx="8" fill="#C07A3A" stroke={LINE} strokeWidth="5" />
           <ellipse cx="100" cy="78" rx="58" ry="42" fill="#3DDC97" stroke={LINE} strokeWidth="7" />
           <ellipse cx="100" cy="62" rx="34" ry="22" fill="#7CDB6A" />
-          <Shine cx="82" cy="58" />
+          <Shine cx={82} cy={58} />
         </Frame>
       );
     case "田":
@@ -157,7 +157,7 @@ function glyph(char: string) {
             strokeWidth="7"
             strokeLinejoin="round"
           />
-          <Shine cx="90" cy="90" rx="16" ry="10" />
+          <Shine cx={90} cy={90} rx={16} ry={10} />
         </Frame>
       );
     case "川":
@@ -237,7 +237,7 @@ function glyph(char: string) {
             strokeWidth="7"
             strokeLinejoin="round"
           />
-          <Shine cx="76" cy="86" />
+          <Shine cx={76} cy={86} />
         </Frame>
       );
     case "足":
@@ -488,7 +488,7 @@ function glyph(char: string) {
           />
           <path d="M100 50 Q134 88 124 150" fill="none" stroke="#E11D74" strokeWidth="5" />
           <path d="M100 54 Q66 92 76 150" fill="none" stroke="#E11D74" strokeWidth="5" />
-          <Shine cx="86" cy="80" />
+          <Shine cx={86} cy={80} />
         </Frame>
       );
     case "衣":

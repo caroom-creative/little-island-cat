@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "little-island-cat",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "littleislandcat.com", "custom_domain": true },
+    { "pattern": "www.littleislandcat.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

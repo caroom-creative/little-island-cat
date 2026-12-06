@@ -1,12 +1,13 @@
 {
-  "name": "tc-island",
+  "name": "little-island-cat",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --port 4317",
     "build": "next build",
     "start": "npx --yes serve out -p 4317",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -28,6 +29,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.0"
   }
 }
