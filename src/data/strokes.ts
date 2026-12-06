@@ -46,6 +46,14 @@ export type StrokeData = {
   medians: number[][][];
 };
 
+/** Reorder MMAH stroke/median arrays to Hong Kong primary-school order. */
+function hkOrder(data: StrokeData, order: number[]): StrokeData {
+  return {
+    strokes: order.map((i) => data.strokes[i]),
+    medians: order.map((i) => data.medians[i]),
+  };
+}
+
 const BY_CHAR: Record<string, StrokeData> = {
   日: ri,
   月: jyut,
@@ -78,7 +86,8 @@ const BY_CHAR: Record<string, StrokeData> = {
   犬: hyun,
   象: zoeng,
   門: mun,
-  舟: zau,
+  // 長橫貫穿整字，香港／傳統寫法放最後（MMAH 原把下點放在長橫之後）。
+  舟: hkOrder(zau, [0, 1, 2, 3, 5, 4]),
   車: ce,
   刀: dou,
   弓: gung,
@@ -89,7 +98,11 @@ const BY_CHAR: Record<string, StrokeData> = {
   竹: zukBamboo,
 };
 
-/** Writing quizzes follow Hong Kong primary-school stroke order where it differs from the source JSON. */
+/**
+ * Writing quizzes follow Hong Kong primary-school stroke order.
+ * 火、心、門、馬、鳥、魚、象的 MMAH 次序已是港課常見寫法（門左豎起筆）。
+ * 龜、蟲維持 18 筆外形，沒有重畫成部分課本的 16 筆字形。
+ */
 export function getStrokeData(char: string): StrokeData {
   const data = BY_CHAR[char];
   if (!data) {
@@ -107,4 +120,12 @@ export function assertCurriculumStrokes(lessons: CharacterLesson[] = CHARACTERS)
       );
     }
   }
+  const boat = getStrokeData("舟");
+  const last = boat.medians[boat.medians.length - 1];
+  const xs = last.map((p) => p[0]);
+  if (Math.max(...xs) - Math.min(...xs) < 700) {
+    throw new Error("舟 last stroke should be the character-spanning horizontal");
+  }
 }
+
+assertCurriculumStrokes();

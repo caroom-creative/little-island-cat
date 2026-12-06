@@ -13,7 +13,7 @@
 - 來源：[hanzi-writer-data](https://www.npmjs.com/package/hanzi-writer-data)（Make Me a Hanzi／Arphic）
 - 授權：Arphic Public License（見 `ARPHICPL.TXT`）
 - 用法：40 字 JSON 內嵌於 `src/data/strokes/`，正式版不打 CDN
-- 寫字課跟香港小學筆順。外形 JSON 來自 Make Me a Hanzi；多數象形字港陸順序相同，有差異的會改次序。港台衝突跟香港。
+- 寫字課跟香港小學筆順。外形 JSON 來自 Make Me a Hanzi。已核對火、心、門、馬、鳥、魚、象：現有次序已是港課常見寫法（門左豎起筆）。舟改為長橫最後。龜、蟲維持 18 筆外形，沒有重畫。港台衝突跟香港。
 
 ## 象形分類
 

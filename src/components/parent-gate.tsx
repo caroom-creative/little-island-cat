@@ -1,22 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useHydrated, useProgress } from "@/lib/use-progress";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { useProgress } from "@/lib/use-progress";
 import { CHARACTERS } from "@/data/characters";
 import { ISLANDS } from "@/data/islands";
 import { islandStars, isLessonComplete, totalStars } from "@/lib/progress";
 import { Button } from "./ui/button";
 
 const GATE_KEY = "zi-island-parent-gate";
+const STABLE_PUZZLE = { a: 6, b: 7, sum: 13 };
 
-function randomPuzzle() {
+type Puzzle = { a: number; b: number; sum: number };
+
+function randomPuzzle(): Puzzle {
   const a = 2 + Math.floor(Math.random() * 8);
   const b = 2 + Math.floor(Math.random() * 8);
   return { a, b, sum: a + b };
 }
 
 function gatePassed() {
-  if (typeof window === "undefined") return false;
   try {
     return sessionStorage.getItem(GATE_KEY) === "ok";
   } catch {
@@ -24,15 +26,37 @@ function gatePassed() {
   }
 }
 
+const puzzleListeners = new Set<() => void>();
+let livePuzzle: Puzzle | null = null;
+
+function subscribePuzzle(onChange: () => void) {
+  puzzleListeners.add(onChange);
+  return () => puzzleListeners.delete(onChange);
+}
+
+function readPuzzle() {
+  if (!livePuzzle) livePuzzle = randomPuzzle();
+  return livePuzzle;
+}
+
+function rerollPuzzle() {
+  livePuzzle = randomPuzzle();
+  puzzleListeners.forEach((fn) => fn());
+}
+
 export function ParentGate() {
-  const [puzzle, setPuzzle] = useState(randomPuzzle);
+  const puzzle = useSyncExternalStore(subscribePuzzle, readPuzzle, () => STABLE_PUZZLE);
+  const passed = useSyncExternalStore(
+    () => () => {},
+    gatePassed,
+    () => false,
+  );
   const [value, setValue] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const { state, hydrated, reset } = useProgress();
-  const ready = useHydrated();
-  const open = unlocked || (ready && gatePassed());
+  const open = unlocked || passed;
 
   const learnedCount = useMemo(
     () => (state ? CHARACTERS.filter((c) => isLessonComplete(state, c.id)).length : 0),
@@ -73,7 +97,7 @@ export function ParentGate() {
               setUnlocked(true);
             } else {
               setError(true);
-              setPuzzle(randomPuzzle());
+              rerollPuzzle();
               setValue("");
             }
           }}
@@ -152,7 +176,10 @@ export function ParentGate() {
         <h2 className="text-base font-bold text-teal-950">資料與授權</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>粵拼來自 rime-cantonese（CC BY 4.0）。</li>
-          <li>寫字跟香港小學筆順。筆畫外形資料來自 hanzi-writer-data／Make Me a Hanzi，受 Arphic Public License 約束，見倉庫內 ARPHICPL.TXT。與台灣手寫若有差異，本課跟香港。</li>
+          <li>
+            寫字跟香港小學筆順。已核對火、心、門、馬、鳥、魚、象：現有筆畫順序已是港課常見寫法（門從左豎起筆）。舟改為長橫最後。龜、蟲維持 Make Me a Hanzi 的
+            18 筆外形，沒有重畫成部分課本的 16 筆字形。筆畫外形受 Arphic Public License 約束，見倉庫內 ARPHICPL.TXT。與台灣手寫若有差異，本課跟香港。
+          </li>
           <li>「象」在部分字源標為形聲，本課仍當象形來教。</li>
           <li>兒童書面語句子為原創。沒有搬用香港教育局字詞表全文。</li>
           <li>正式版沒有帳號、沒有伺服器、朗讀用預錄音檔。</li>
