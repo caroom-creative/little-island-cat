@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "little-island-cat",
+  "account_id": "4cac7b7679952dbbcfc2017c19559a3f",
   "compatibility_date": "2026-12-06",
   "workers_dev": true,
   "preview_urls": true,
@@ -14,6 +15,9 @@
     { "pattern": "www.littleislandcat.com", "custom_domain": true }
   ],
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 }

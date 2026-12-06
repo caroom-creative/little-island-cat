@@ -29,7 +29,22 @@ npm run dev
 
 ## 正式版：Cloudflare Workers（$0）
 
-這是全客戶端應用。`npm run build` 產出 `out/`，再以 Workers Static Assets 掛到 **littleislandcat.com**。
+這是全客戶端應用。`npm run build` 產出 `out/`，再以 Workers Static Assets 掛到：
+
+- [littleislandcat.com](https://littleislandcat.com)
+- [www.littleislandcat.com](https://www.littleislandcat.com)
+- 預覽：[little-island-cat.caroom.workers.dev](https://little-island-cat.caroom.workers.dev)
+
+本機用 Wrangler 模擬正式站：
+
+```bash
+npx wrangler login
+npm run preview:cf
+```
+
+瀏覽器打開 <http://localhost:4331>。
+
+發到 Cloudflare：
 
 ```bash
 npm run deploy
@@ -41,6 +56,8 @@ npm run deploy
 npm run build
 npx wrangler deploy
 ```
+
+推到 GitHub `main` 時，`.github/workflows/cloudflare.yml` 會再部署一次。倉庫需要 GitHub Actions secret **`CLOUDFLARE_API_TOKEN`**（Account → Cloudflare Workers → Edit）。沒有這個 secret 時請用本機 `npm run deploy`。
 
 免費流量足夠家庭使用。不需要資料庫、不需要 API key。
 
