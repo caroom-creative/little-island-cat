@@ -42,6 +42,12 @@ npx wrangler deploy
 
 免費流量足夠家庭使用。不需要資料庫、不需要 API key。
 
+## GitHub Pages
+
+同一個靜態站也會發到 GitHub Pages：<https://caroom-creative.github.io/little-island-cat/>。
+
+推到 `main` 後，`.github/workflows/pages.yml` 會執行 `GITHUB_PAGES=true npm run build`（加上 `/little-island-cat` 路徑前綴）並發佈。正式網址仍是 [littleislandcat.com](https://littleislandcat.com)。
+
 ## 四十個字
 
 天地：日 月 山 水 火 木 田 雨 石 川  
