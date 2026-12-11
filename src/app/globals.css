@@ -347,16 +347,3 @@
 .animate-wave {
   animation: wave 1.2s ease-in-out infinite;
 }
-
-@keyframes speaker-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.06);
-  }
-}
-.speaker-breathe {
-  animation: speaker-breathe 2.4s ease-in-out infinite;
-}

@@ -4,12 +4,11 @@ import { useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { clipUrl } from "@/lib/audio";
-import { notifySpeechEnd, notifySpeechStart, unlockPracticeSound } from "@/lib/practice-sound";
 import { cn } from "@/lib/utils";
 
 export function SpeakButton({
   text,
-  label = "聽粵語",
+  label = "點擊讀音",
   clip,
   compact = false,
 }: {
@@ -30,26 +29,21 @@ export function SpeakButton({
     try {
       if (audioRef.current) {
         audioRef.current.pause();
-        notifySpeechEnd();
         audioRef.current = null;
       }
       const audio = new Audio(url);
       audioRef.current = audio;
       setStatus("playing");
-      notifySpeechStart();
       audio.onended = () => {
-        notifySpeechEnd();
         audioRef.current = null;
         setStatus("idle");
       };
       audio.onerror = () => {
-        notifySpeechEnd();
         audioRef.current = null;
         setStatus("failed");
       };
       await audio.play();
     } catch {
-      notifySpeechEnd();
       setStatus("failed");
     }
   }
@@ -66,7 +60,6 @@ export function SpeakButton({
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        unlockPracticeSound();
         void play();
       }}
       aria-label={label}

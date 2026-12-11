@@ -130,7 +130,7 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
           <p className="mb-2 text-center font-bold text-ink">在米字格裡寫「{lesson.char}」</p>
           <p className="mb-4 text-center text-sm font-bold text-mute">跟香港小學筆順寫。寫好了可以加一顆星。</p>
           <div className="mb-4 flex justify-center">
-            <SpeakButton text={lesson.char} label="讀這個字" clip={`char:${lesson.id}`} />
+            <SpeakButton text={lesson.char} label="點擊讀音" clip={`char:${lesson.id}`} />
           </div>
           <Tianzige
             char={lesson.char}

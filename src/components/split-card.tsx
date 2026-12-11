@@ -24,7 +24,7 @@ export function SplitCard({
         <p className="mt-2 font-heading font-mono text-2xl tracking-wide text-mute">{lesson.jyutping}</p>
         <p className="text-lg text-mute">{lesson.english}</p>
         <div className="mt-3">
-          <SpeakButton text={lesson.char} label="讀這個字" clip={`char:${lesson.id}`} />
+          <SpeakButton text={lesson.char} label="點擊讀音" clip={`char:${lesson.id}`} />
         </div>
       </div>
       <div className="nature-card flex flex-col gap-4 bg-linear-to-br from-lemon/80 to-mint/60 p-6">
@@ -51,12 +51,12 @@ export function SplitCard({
                 <p className="font-heading font-mono text-xs text-mute">{w.jyutping}</p>
                 <p className="text-xs text-mute">{w.english}</p>
               </div>
-              <SpeakButton text={w.text} label="聽這個詞" clip={`word:${w.text}`} />
+              <SpeakButton text={w.text} label="點擊讀音" clip={`word:${w.text}`} />
             </div>
           ))}
         </div>
         <div className="mt-auto flex flex-wrap gap-2">
-          <SpeakButton text={spoken} label="讀句子" clip={`sentence:${lesson.id}`} />
+          <SpeakButton text={spoken} label="點擊讀音" clip={`sentence:${lesson.id}`} />
           <NatureCta onClick={onDone}>我會認了</NatureCta>
         </div>
       </div>
