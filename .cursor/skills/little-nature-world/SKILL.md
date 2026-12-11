@@ -34,7 +34,7 @@ Type: Noto Sans TC (Chinese) + Nunito (Latin). Character largest; Jyutping then 
 - **Habitats:** 天地 sky/lemon, 身體 peach, 動物 mint, 器物 lilac.
 - **Success:** lemon/mint wash + copy. **Error:** peach wash + text, no punishing shake.
 - **Nav:** mobile bottom tabs; desktop top soft pill. Same five destinations.
-- **SVG:** thin `#1F6B5E` ink, round tiles, specular shine. No 8px brown comic stroke.
+- **Pictographs:** 3D PNG tiles in `public/pictographs/{id}.png`. Sky-island 日–川 are cropped from the Drive concept board; the other 30 characters follow the same toy style. Bronze morph glyphs stay as simple SVGs. Do not fall back to sticker-book SVG pictographs.
 
 ## UX invariants
 

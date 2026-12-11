@@ -27,7 +27,11 @@ export function HomeHub() {
   const scroller = useRef<HTMLDivElement>(null);
 
   function scrollChars(dir: 1 | -1) {
-    scroller.current?.scrollBy({ left: dir * 168, behavior: "smooth" });
+    const el = scroller.current;
+    if (!el) return;
+    const tile = el.querySelector("a");
+    const step = (tile?.getBoundingClientRect().width ?? 96) + 12;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   }
 
   return (
@@ -35,7 +39,7 @@ export function HomeHub() {
       <section className="nature-card overflow-hidden bg-linear-to-br from-sky via-white to-lemon p-6 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-6 md:p-8">
         <div>
           <p className="text-sm font-bold tracking-wide text-ink/70">海外小孩的繁字貓島</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-5xl">跟小島貓學四十個象形字</h1>
+          <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-ink md:text-5xl">跟小島貓學四十個象形字</h1>
           <p className="mt-2 max-w-xl text-base font-medium text-ink/80 md:text-lg">書面語、英文、粵拼。聽粵語讀書面語。沒有普通話，沒有簡體。</p>
           <p className="mt-2 hidden max-w-xl text-sm font-bold text-mute sm:block">進度只存在這部裝置的瀏覽器裡。沒有帳號；清資料或換機就會沒有。</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -84,18 +88,21 @@ export function HomeHub() {
 
       <section className="nature-card p-4">
         <p className="mb-3 text-sm font-bold text-ink/70">四十個字都能看卡通。左右滑，或按兩邊的箭頭。</p>
-        <div className="flex items-center gap-2">
+        <div className="relative">
           <button
             type="button"
             aria-label="向左看更多字"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink"
+            className="absolute top-1/2 left-0 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink shadow-[0_6px_16px_rgba(255,212,59,0.35)]"
             onClick={() => scrollChars(-1)}
           >
             ←
           </button>
-          <div ref={scroller} className="flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
+          <div
+            ref={scroller}
+            className="flex gap-3 overflow-x-auto scroll-smooth px-14 py-1 snap-x snap-mandatory [scrollbar-width:thin] [mask-image:linear-gradient(to_right,transparent,black_3.5rem,black_calc(100%-3.5rem),transparent)]"
+          >
             {CHARACTERS.map((c) => (
-              <Link key={c.id} href={`/learn/${c.id}`} className="w-24 shrink-0 overflow-hidden text-center">
+              <Link key={c.id} href={`/learn/${c.id}`} className="w-24 shrink-0 snap-start overflow-hidden text-center">
                 <Pictograph char={c.char} />
                 <p className="mt-1 font-serif text-2xl text-ink">{c.char}</p>
               </Link>
@@ -104,7 +111,7 @@ export function HomeHub() {
           <button
             type="button"
             aria-label="向右看更多字"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink"
+            className="absolute top-1/2 right-0 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-ink shadow-[0_6px_16px_rgba(255,212,59,0.35)]"
             onClick={() => scrollChars(1)}
           >
             →
