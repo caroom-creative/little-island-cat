@@ -5,5 +5,5 @@ export function publicBasePath() {
 }
 
 export function clipUrl(clipId: string) {
-  return `${publicBasePath()}/audio/${clipFile(clipId)}`;
+  return `${publicBasePath()}/audio/${encodeURIComponent(clipFile(clipId))}`;
 }

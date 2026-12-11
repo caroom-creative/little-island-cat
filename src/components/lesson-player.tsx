@@ -19,6 +19,7 @@ import {
 } from "@/lib/lesson-cursor";
 import { BackLink, Celebrate, NatureCta, NatureQuiet } from "./nature";
 import { Pictograph } from "./pictograph/glyphs";
+import { SpeakButton } from "./speak-button";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -128,6 +129,9 @@ export function LessonPlayer({ lesson }: { lesson: CharacterLesson }) {
         <div className="nature-card p-6">
           <p className="mb-2 text-center font-bold text-ink">在米字格裡寫「{lesson.char}」</p>
           <p className="mb-4 text-center text-sm font-bold text-mute">跟香港小學筆順寫。寫好了可以加一顆星。</p>
+          <div className="mb-4 flex justify-center">
+            <SpeakButton text={lesson.char} label="讀這個字" clip={`char:${lesson.id}`} />
+          </div>
           <Tianzige
             char={lesson.char}
             onComplete={() => {

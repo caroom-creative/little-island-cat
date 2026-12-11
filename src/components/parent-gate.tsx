@@ -6,6 +6,7 @@ import { CHARACTERS } from "@/data/characters";
 import { ISLANDS } from "@/data/islands";
 import { islandStars, isLessonComplete, totalStars } from "@/lib/progress";
 import { Button } from "./ui/button";
+import { getSoundPrefs, setSoundPrefs, subscribeSound } from "@/lib/practice-sound";
 
 const GATE_KEY = "zi-island-parent-gate";
 const STABLE_PUZZLE = { a: 6, b: 7, sum: 13 };
@@ -56,6 +57,7 @@ export function ParentGate() {
   const [error, setError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const { state, hydrated, reset } = useProgress();
+  const sound = useSyncExternalStore(subscribeSound, getSoundPrefs, getSoundPrefs);
   const open = unlocked || passed;
 
   const learnedCount = useMemo(
@@ -171,6 +173,25 @@ export function ParentGate() {
         <h2 className="font-bold text-ink">語音 · Audio</h2>
         <p className="mt-2 text-ink/80">朗讀是預錄粵語，不是瀏覽器聲線。沒有普通話，沒有簡體。</p>
         <p className="text-sm text-mute">Read-aloud uses pre-recorded Cantonese audio files.</p>
+        <p className="mt-3 text-ink/80">練習頁（每日、看圖、連連）有草地音樂和小島貓口語。課堂保持安靜，只在按下聽鍵時朗讀。</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="nature-cta-quiet"
+            aria-pressed={sound.music}
+            onClick={() => setSoundPrefs({ music: !sound.music })}
+          >
+            練習音樂：{sound.music ? "開" : "關"}
+          </button>
+          <button
+            type="button"
+            className="nature-cta-quiet"
+            aria-pressed={sound.cat}
+            onClick={() => setSoundPrefs({ cat: !sound.cat })}
+          >
+            小島貓說話：{sound.cat ? "開" : "關"}
+          </button>
+        </div>
       </section>
       <section className="nature-card p-5 text-sm leading-relaxed text-ink/80">
         <h2 className="text-base font-bold text-ink">資料與授權</h2>

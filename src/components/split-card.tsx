@@ -1,7 +1,7 @@
 "use client";
 
 import { highlightSentence } from "@/data/characters";
-import { lookupWord, withGlossary } from "@/data/glossary";
+import { withGlossary } from "@/data/glossary";
 import type { CharacterLesson } from "@/data/types";
 import { SpeakButton } from "./speak-button";
 import { NatureCta } from "./nature";
@@ -45,13 +45,13 @@ export function SplitCard({
         </div>
         <div className="flex flex-wrap gap-2">
           {words.map((w) => (
-            <div key={w.text} className="flex min-h-11 items-center gap-2 rounded-2xl bg-white/90 px-3 py-2">
+            <div key={w.text} className="flex min-h-11 flex-wrap items-center gap-2 rounded-2xl bg-white/90 px-3 py-2">
               <div className="text-left">
                 <p className="text-lg text-ink">{w.text}</p>
                 <p className="font-heading font-mono text-xs text-mute">{w.jyutping}</p>
                 <p className="text-xs text-mute">{w.english}</p>
               </div>
-              {lookupWord(w.text) ? <SpeakButton text={w.text} label="聽這個詞" clip={`word:${w.text}`} /> : null}
+              <SpeakButton text={w.text} label="聽這個詞" clip={`word:${w.text}`} />
             </div>
           ))}
         </div>

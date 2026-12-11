@@ -1,10 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CLOSED_WORDS } from "@/data/bingo";
 import { SpeakButton } from "@/components/speak-button";
+import { IslandCat } from "@/components/mascot";
 import { useHydrated, useProgress } from "@/lib/use-progress";
 import { Celebrate, NatureCta, NatureQuiet, PageHeader } from "@/components/nature";
+import {
+  isSoundUnlocked,
+  nextEnterHost,
+  playHost,
+  playHostThenRead,
+  playSting,
+  subscribeSound,
+  unlockPracticeSound,
+} from "@/lib/practice-sound";
 
 function shuffle<T>(arr: T[], random = Math.random) {
   const copy = [...arr];
@@ -38,10 +48,19 @@ export function BingoBoard() {
   const [claimed, setClaimed] = useState<number[]>([]);
   const [message, setMessage] = useState("點兩個字，組成一個詞。");
   const [speakIndex, setSpeakIndex] = useState(0);
+  const greeted = useRef(false);
+  const unlocked = useSyncExternalStore(subscribeSound, isSoundUnlocked, () => false);
 
   if (ready && pairs === FIRST_DEAL.pairs) {
     setDeal(deal());
   }
+
+  useEffect(() => {
+    if (!ready || !unlocked || greeted.current) return;
+    greeted.current = true;
+    if (picked.length || found.length) return;
+    void playHost(nextEnterHost()).then(() => playHost("bingo-start"));
+  }, [ready, unlocked, picked.length, found.length]);
 
   const map = useMemo(() => {
     const m = new Map<string, string>();
@@ -50,6 +69,7 @@ export function BingoBoard() {
   }, [pairs]);
 
   function tap(i: number) {
+    unlockPracticeSound();
     if (claimed.includes(i)) return;
     if (picked.includes(i)) {
       setPicked(picked.filter((x) => x !== i));
@@ -67,6 +87,14 @@ export function BingoBoard() {
       setClaimed((c) => [...c, ...next]);
       setMessage(`連上了「${hit}」！`);
       setPicked([]);
+      playSting("sun");
+      void (async () => {
+        await playHostThenRead("bingo-pair", `word:${hit}`);
+        if (nextFound.length === pairs.length) {
+          playSting("win");
+          await playHost("bingo-win");
+        }
+      })();
       if (nextFound.length === pairs.length) {
         setMessage("Bingo！全部連上了。");
         setSpeakIndex(0);
@@ -74,6 +102,8 @@ export function BingoBoard() {
       }
     } else {
       setMessage("這兩個字還不成詞，再試。");
+      playSting("peach");
+      void playHost("bingo-miss");
       window.setTimeout(() => {
         setPicked((cur) => (cur.length === 2 && cur[0] === next[0] && cur[1] === next[1] ? [] : cur));
       }, 500);
@@ -106,17 +136,22 @@ export function BingoBoard() {
         })}
       </div>
       <div className="flex flex-wrap gap-2">
-        {pairs.map((w) => (
-          <span
-            key={w.text}
-            className={`rounded-full px-3 py-1 text-sm font-bold ${found.includes(w.text) ? "bg-mint text-ink" : "bg-white text-mute"}`}
-          >
-            {found.includes(w.text) ? `${w.text} · ${w.english}` : "？？"}
-          </span>
-        ))}
+        {pairs.map((w) =>
+          found.includes(w.text) ? (
+            <span key={w.text} className="flex items-center gap-1 rounded-full bg-mint py-1 pr-1 pl-3 text-sm font-bold text-ink">
+              {w.text} · {w.english}
+              <SpeakButton text={w.text} label={`聽「${w.text}」`} clip={`word:${w.text}`} compact />
+            </span>
+          ) : (
+            <span key={w.text} className="rounded-full bg-white px-3 py-1 text-sm font-bold text-mute">
+              ？？
+            </span>
+          ),
+        )}
       </div>
       {won ? (
         <Celebrate>
+          <IslandCat className="h-20 w-20" waving />
           <p className="font-extrabold text-ink">全部連上了！這局算一場雙連勝。</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {speakWord ? <SpeakButton text={speakWord} clip={`word:${speakWord}`} /> : null}
@@ -131,6 +166,7 @@ export function BingoBoard() {
                 setClaimed([]);
                 setSpeakIndex(0);
                 setMessage("點兩個字，組成一個詞。");
+                void playHost("bingo-start");
               }}
             >
               再來一局

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLockup } from "./mascot";
+import { PracticeSoundController, PracticeSpeaker } from "./practice-sound";
 import { cn } from "cn";
 
 const NAV = [
@@ -44,10 +45,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="flex min-h-11 items-center">
           <BrandLockup compact />
         </Link>
-        <nav className="ml-auto hidden rounded-full border-2 border-mint bg-white/90 p-1 shadow-[0_8px_24px_rgba(7,61,54,0.06)] md:flex">
-          <NavLinks />
-        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <PracticeSpeaker />
+          <nav className="hidden rounded-full border-2 border-mint bg-white/90 p-1 shadow-[0_8px_24px_rgba(7,61,54,0.06)] md:flex">
+            <NavLinks />
+          </nav>
+        </div>
       </header>
+      <PracticeSoundController />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-8 md:px-8">{children}</main>
       <footer className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-4 gap-y-2 px-4 pt-2 pb-[calc(5.75rem+env(safe-area-inset-bottom))] text-sm font-bold text-ink/70 md:px-8 md:py-6">
         <Link href="/about" className="min-h-11 inline-flex items-center underline-offset-4 hover:underline">

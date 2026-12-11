@@ -28,7 +28,7 @@ async function synth(text: string, dest: string) {
   let last: Error | null = null;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      await run("edge-tts", ["--voice", VOICE, "--text", text, "--write-media", dest]);
+      await run("python3", ["-m", "edge_tts", "--voice", VOICE, "--text", text, "--write-media", dest]);
       return;
     } catch (err) {
       last = err as Error;

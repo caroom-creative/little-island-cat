@@ -8,6 +8,22 @@ export function clipFile(id: string) {
   return `${id.replaceAll(":", "-")}.mp3`;
 }
 
+/** Glossary words plus every two-character (or longer) word taught on a lesson card. */
+export function spokenWords(): string[] {
+  const seen = new Set<string>();
+  const words: string[] = [];
+  function add(text: string) {
+    if (seen.has(text)) return;
+    seen.add(text);
+    words.push(text);
+  }
+  for (const word of GLOSSARY) add(word.text);
+  for (const lesson of CHARACTERS) {
+    for (const word of lesson.words) add(word.text);
+  }
+  return words;
+}
+
 export function allClips(): Clip[] {
   const clips: Clip[] = [];
   for (const lesson of CHARACTERS) {
@@ -22,8 +38,8 @@ export function allClips(): Clip[] {
       clips.push({ id: `scene:${lesson.id}:life:${i}`, text: life.caption });
     });
   }
-  for (const word of GLOSSARY) {
-    clips.push({ id: `word:${word.text}`, text: word.text });
+  for (const text of spokenWords()) {
+    clips.push({ id: `word:${text}`, text });
   }
   return clips;
 }

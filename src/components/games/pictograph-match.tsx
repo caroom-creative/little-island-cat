@@ -1,11 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CHARACTERS } from "@/data/characters";
 import { Pictograph } from "@/components/pictograph/glyphs";
 import { SpeakButton } from "@/components/speak-button";
+import { IslandCat } from "@/components/mascot";
 import { Chip, NatureCta, PageHeader } from "@/components/nature";
 import { cn } from "@/lib/utils";
+import {
+  isSoundUnlocked,
+  nextEnterHost,
+  playHost,
+  playHostThenRead,
+  playSting,
+  subscribeSound,
+  unlockPracticeSound,
+} from "@/lib/practice-sound";
 
 function pickRound(exclude?: string, random = Math.random) {
   const pool = CHARACTERS.filter((c) => c.id !== exclude);
@@ -28,9 +38,27 @@ export function PictographMatch() {
   const [round, setRound] = useState(FIRST_ROUND);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const greeted = useRef(false);
+  const lastRound = useRef<string | null>(null);
+  const unlocked = useSyncExternalStore(subscribeSound, isSoundUnlocked, () => false);
 
   const correct = picked === round.answer.id;
   const done = picked !== null;
+
+  useEffect(() => {
+    if (!unlocked) return;
+    if (!greeted.current) {
+      greeted.current = true;
+      lastRound.current = round.answer.id;
+      if (picked == null) {
+        void playHost(nextEnterHost()).then(() => playHost("match-prompt"));
+      }
+      return;
+    }
+    if (lastRound.current === round.answer.id) return;
+    lastRound.current = round.answer.id;
+    void playHost("match-prompt");
+  }, [unlocked, round.answer.id, picked]);
 
   const feedback = useMemo(() => {
     if (!done) return "看圖，選正確的字。";
@@ -66,8 +94,12 @@ export function PictographMatch() {
               type="button"
               disabled={done}
               onClick={() => {
+                unlockPracticeSound();
                 setPicked(opt.id);
-                if (opt.id === round.answer.id) setScore((n) => n + 1);
+                const right = opt.id === round.answer.id;
+                if (right) setScore((n) => n + 1);
+                playSting(right ? "sun" : "peach");
+                void playHostThenRead(right ? "match-yes" : "match-no", `char:${round.answer.id}`);
               }}
               className={cn(
                 "nature-card min-h-11 py-6 font-serif text-5xl text-ink transition duration-200 active:scale-[0.98]",
@@ -82,11 +114,13 @@ export function PictographMatch() {
       </div>
       {done ? (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <SpeakButton text={round.answer.char} clip={`char:${round.answer.id}`} />
+          {correct ? <IslandCat className="h-16 w-16" waving /> : null}
+          <SpeakButton text={round.answer.char} label="讀這個字" clip={`char:${round.answer.id}`} />
           <p className="font-heading font-mono text-mute">{round.answer.jyutping}</p>
           <p className="text-mute">{round.answer.english}</p>
           <NatureCta
             onClick={() => {
+              unlockPracticeSound();
               setRound(pickRound(round.answer.id));
               setPicked(null);
             }}
