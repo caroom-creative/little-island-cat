@@ -117,7 +117,9 @@ export function markStep(state: ProgressState, id: string, step: LessonStep): Pr
   });
   const stars = { ...next.stars };
   stars[id] = Math.max(stars[id] ?? 0, starsFromSteps(next.steps[id]));
-  return { ...next, stars };
+  const withStars = { ...next, stars };
+  if (withStars.daily?.charIds.includes(id)) return markDailyItem(withStars, id);
+  return withStars;
 }
 
 export function addBingoWin(state: ProgressState): ProgressState {

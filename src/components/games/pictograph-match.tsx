@@ -7,6 +7,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { IslandCat } from "@/components/mascot";
 import { Chip, NatureCta, PageHeader } from "@/components/nature";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-progress";
 import {
   isSoundUnlocked,
   nextEnterHost,
@@ -38,9 +39,14 @@ export function PictographMatch() {
   const [round, setRound] = useState(FIRST_ROUND);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const ready = useHydrated();
   const greeted = useRef(false);
   const lastRound = useRef<string | null>(null);
   const unlocked = useSyncExternalStore(subscribeSound, isSoundUnlocked, () => false);
+
+  if (ready && round === FIRST_ROUND) {
+    setRound(pickRound());
+  }
 
   const correct = picked === round.answer.id;
   const done = picked !== null;
@@ -70,11 +76,11 @@ export function PictographMatch() {
       <div className="flex items-end justify-between gap-3">
         <div>
           <PageHeader title="看圖識字" english="Match the pictograph to the character." />
-          <p className="mt-1 text-sm font-bold text-mute">本局星星只是練習分數，不會加到島上的星。</p>
+          <p className="mt-1 text-sm font-bold text-mute">本局分數只是練習，不會加到島上的星。</p>
         </div>
         <Chip>本局 {score}</Chip>
       </div>
-      <div className="mx-auto w-full max-w-sm">
+      <div className="mx-auto w-full max-w-[13.5rem] md:max-w-sm">
         <Pictograph char={round.answer.char} />
       </div>
       <p className="text-center text-lg font-bold text-ink">{feedback}</p>
@@ -102,7 +108,7 @@ export function PictographMatch() {
                 void playHostThenRead(right ? "match-yes" : "match-no", `char:${round.answer.id}`);
               }}
               className={cn(
-                "nature-card min-h-11 py-6 font-serif text-5xl text-ink transition duration-200 active:scale-[0.98]",
+                "nature-card min-h-11 py-4 font-serif text-4xl text-ink transition duration-200 active:scale-[0.98] md:py-6 md:text-5xl",
                 state === "right" && "bg-mint ring-4 ring-leaf",
                 state === "wrong" && "bg-peach ring-4 ring-flame",
               )}

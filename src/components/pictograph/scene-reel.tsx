@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { CharacterLesson } from "@/data/types";
 import { lifeCaption, morphCaption } from "@/data/life-captions";
 import { BronzeGlyph, Pictograph } from "./glyphs";
@@ -30,6 +31,16 @@ export function SceneReel({
   onBeat: (beat: number) => void;
   onWatched: () => void;
 }) {
+  const [seenRung, setSeenRung] = useState(rung);
+  const [seenBeat, setSeenBeat] = useState(act === "life" ? beat : -1);
+
+  useEffect(() => {
+    setSeenRung((n) => Math.max(n, rung));
+  }, [rung]);
+  useEffect(() => {
+    if (act === "life") setSeenBeat((n) => Math.max(n, beat));
+  }, [act, beat]);
+
   const lastLife = act === "life" && beat === lesson.life.length - 1;
   const currentBeat = lesson.life[Math.min(beat, lesson.life.length - 1)];
   const morph = morphCaption(lesson.char, (rung === 1 ? 1 : rung === 2 ? 2 : 0) as 0 | 1 | 2, lesson.hint, lesson.hintEn);
@@ -76,8 +87,9 @@ export function SceneReel({
               key={i}
               type="button"
               aria-label={`第 ${i + 1} 幕`}
+              disabled={act === "morph" ? i > seenRung : i > seenBeat}
               onClick={() => (act === "morph" ? onRung(i) : onBeat(i))}
-              className="flex h-11 w-11 items-center justify-center"
+              className="flex h-11 w-11 items-center justify-center disabled:opacity-40"
             >
               <span
                 className={cn(
@@ -98,10 +110,12 @@ export function SceneReel({
             <button
               key={id}
               type="button"
+              disabled={i > seenRung}
               onClick={() => onRung(i)}
               className={cn(
                 "overflow-hidden rounded-[1.75rem] transition duration-200",
                 i === rung ? "scale-[1.02] ring-4 ring-sun" : "opacity-80 ring-4 ring-transparent",
+                i > seenRung && "cursor-not-allowed opacity-50",
               )}
             >
               {i === 0 ? (

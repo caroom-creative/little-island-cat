@@ -63,13 +63,13 @@ export function DailyThree() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title="每日三字加一詞" english="Three characters and one word today." />
-      <p className="text-sm font-bold text-mute">連續學習 {state.streak} 天 · 加一詞由今日三字組成</p>
+      <p className="text-sm font-bold text-mute">連續學習 {state.streak} 天 · 加一詞來自今日兩個字，再加一個還沒學會的字</p>
       <div className="grid gap-4 md:grid-cols-3">
         {chars.map((c) => {
           const done = daily.done.includes(c.id) || isLessonComplete(state, c.id);
           return (
             <div key={c.id} className="nature-card p-4">
-              <Link href={`/learn/${c.id}`} className="block" onClick={() => completeDaily(c.id)}>
+              <Link href={`/learn/${c.id}`} className="block">
                 <Pictograph char={c.char} />
                 <div className="mt-3 flex items-center justify-between">
                   <p className="font-serif text-4xl text-ink">{c.char}</p>

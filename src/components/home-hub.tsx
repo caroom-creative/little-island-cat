@@ -39,7 +39,7 @@ export function HomeHub() {
       <section className="nature-card overflow-hidden bg-linear-to-br from-sky via-white to-lemon p-6 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-6 md:p-8">
         <div>
           <p className="text-sm font-bold tracking-wide text-ink/70">海外小孩的繁字貓島</p>
-          <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-ink md:text-5xl">跟小島貓學四十個象形字</h1>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-pretty text-ink sm:text-3xl md:text-5xl">跟小島貓學四十個象形字</h1>
           <p className="mt-2 max-w-xl text-base font-medium text-ink/80 md:text-lg">書面語、英文、粵拼。聽粵語讀書面語。沒有普通話，沒有簡體。</p>
           <p className="mt-2 hidden max-w-xl text-sm font-bold text-mute sm:block">進度只存在這部裝置的瀏覽器裡。沒有帳號；清資料或換機就會沒有。</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -56,20 +56,22 @@ export function HomeHub() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid grid-cols-2 gap-3 md:gap-4">
         {ISLANDS.map((island) => {
           const stats = hydrated && state ? islandStars(state, island.id) : { earned: 0, total: 30 };
           const chars = CHARACTERS.filter((c) => c.island === island.id);
           return (
-            <NatureCard key={island.id} href={`/island/${island.id}`} className={`bg-linear-to-br ${island.color} p-5`}>
-              <div className="flex items-start justify-between gap-3">
+            <NatureCard key={island.id} href={`/island/${island.id}`} className={`bg-linear-to-br ${island.color} p-3 sm:p-5`}>
+              <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-2xl font-extrabold text-ink">{island.title}</h2>
-                  <p className="font-heading text-sm font-bold text-mute">{island.titleEn}</p>
+                  <h2 className="text-xl font-extrabold text-ink sm:text-2xl">{island.title}</h2>
+                  <p className="font-heading text-xs font-bold text-mute sm:text-sm">{island.titleEn}</p>
                 </div>
                 <StarsRow n={hydrated ? Math.min(3, Math.round((stats.earned / stats.total) * 3)) : 0} />
               </div>
-              <p className="mt-3 font-serif text-2xl tracking-[0.2em] text-ink/80">{chars.map((c) => c.char).join(" ")}</p>
+              <p className="mt-2 font-serif text-lg leading-snug tracking-wide text-ink/80 sm:mt-3 sm:text-2xl sm:tracking-[0.2em]">
+                {chars.map((c) => c.char).join(" ")}
+              </p>
               <LeafBar value={hydrated ? stats.earned : 0} max={stats.total} />
               <p className="mt-2 text-sm font-bold text-ink/80">{hydrated ? `${stats.earned}／${stats.total} 星` : "—／30 星"}</p>
             </NatureCard>

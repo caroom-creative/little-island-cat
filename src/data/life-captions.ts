@@ -1,36 +1,37 @@
 import type { LifeKind } from "./types";
 
 export function lifeCaption(char: string, kind: LifeKind, english: string) {
+  const gloss = english.split(" / ")[0];
   switch (kind) {
     case "outdoor":
       return {
         caption: `小島貓走到外頭，旁邊是「${char}」的圖。`,
-        captionEn: `Island Cat is outside next to the picture of ${english}.`,
+        captionEn: `Island Cat is outside next to the picture of ${gloss}.`,
       };
     case "home":
       return {
         caption: `小島貓在屋子裡，看著「${char}」。`,
-        captionEn: `Island Cat is in the house, looking at ${english}.`,
+        captionEn: `Island Cat is in the house, looking at ${gloss}.`,
       };
     case "play":
       return {
         caption: `小島貓揮手，和「${char}」一起玩。`,
-        captionEn: `Island Cat waves and plays with ${english}.`,
+        captionEn: `Island Cat waves and plays with ${gloss}.`,
       };
     case "nature":
       return {
         caption: `小島貓站在草地上，看著「${char}」。`,
-        captionEn: `Island Cat stands on the grass looking at ${english}.`,
+        captionEn: `Island Cat stands on the grass looking at ${gloss}.`,
       };
     case "peek":
       return {
         caption: `小島貓從門後探出來，看「${char}」。`,
-        captionEn: `Island Cat peeks from the door to see ${english}.`,
+        captionEn: `Island Cat peeks from the door to see ${gloss}.`,
       };
     case "hold":
       return {
         caption: `小島貓走近「${char}」的圖。`,
-        captionEn: `Island Cat comes close to the picture of ${english}.`,
+        captionEn: `Island Cat comes close to the picture of ${gloss}.`,
       };
   }
 }

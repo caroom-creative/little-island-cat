@@ -11,7 +11,7 @@ import {
   type LessonStep,
   type ProgressState,
   addBingoWin,
-  ensureDaily,
+  ensureDaily as rollDaily,
   resetProgress,
 } from "./progress";
 import { resetLessonCursors } from "./lesson-cursor";
@@ -55,17 +55,23 @@ export function useProgress() {
     write(fn(loadProgress()));
   }, []);
 
+  const mark = useCallback((id: string, step: LessonStep) => update((s) => markStep(s, id, step)), [update]);
+  const completeDaily = useCallback((item: string) => update((s) => markDailyItem(s, item)), [update]);
+  const winBingo = useCallback(() => update((s) => addBingoWin(s)), [update]);
+  const ensureDaily = useCallback(() => update((s) => rollDaily(s)), [update]);
+  const reset = useCallback(() => {
+    resetProgress();
+    resetLessonCursors();
+    emit();
+  }, []);
+
   return {
     state,
     hydrated,
-    mark: (id: string, step: LessonStep) => update((s) => markStep(s, id, step)),
-    completeDaily: (item: string) => update((s) => markDailyItem(s, item)),
-    winBingo: () => update((s) => addBingoWin(s)),
-    reset: () => {
-      resetProgress();
-      resetLessonCursors();
-      emit();
-    },
-    ensureDaily: () => update((s) => ensureDaily(s)),
+    mark,
+    completeDaily,
+    winBingo,
+    reset,
+    ensureDaily,
   };
 }

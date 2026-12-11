@@ -126,7 +126,7 @@ export function BingoBoard() {
               key={`${ch}-${i}`}
               type="button"
               onClick={() => tap(i)}
-              className={`nature-card aspect-square min-h-11 font-serif text-4xl text-ink transition duration-200 active:scale-[0.98] md:text-5xl ${
+              className={`nature-card aspect-square min-h-11 font-serif text-3xl text-ink transition duration-200 active:scale-[0.98] sm:text-4xl md:text-5xl ${
                 taken ? "bg-mint" : active ? "bg-sun" : "bg-white"
               }`}
             >
