@@ -11,6 +11,14 @@ import { StarsRow } from "@/components/stars-row";
 import { IslandCat } from "@/components/mascot";
 import { hkToday, isLessonComplete } from "@/lib/progress";
 import { Celebrate, NatureCta, PageHeader } from "@/components/nature";
+import {
+  armPracticeIntro,
+  nextEnterHost,
+  playHost,
+  playHostThenRead,
+  playSting,
+  unlockPracticeSound,
+} from "@/lib/practice-sound";
 
 export function DailyThree() {
   const { state, hydrated, ensureDaily, completeDaily } = useProgress();
@@ -18,6 +26,20 @@ export function DailyThree() {
   useEffect(() => {
     if (hydrated) ensureDaily();
   }, [hydrated, ensureDaily]);
+
+  useEffect(() => {
+    if (!hydrated || !state.daily || state.daily.date !== hkToday()) return;
+    const charsReady = state.daily.charIds
+      .map((id) => CHARACTERS.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+    const wordReady = GLOSSARY.find((w) => w.text === state.daily?.wordText) ?? GLOSSARY[0];
+    const done =
+      charsReady.every((c) => state.daily?.done.includes(c.id)) && state.daily.done.includes(wordReady.text);
+    if (done) return;
+    armPracticeIntro(() => {
+      void playHost(nextEnterHost()).then(() => playHost("daily-intro"));
+    });
+  }, [hydrated, state.daily]);
 
   if (!hydrated || !state.daily || state.daily.date !== hkToday()) {
     return (
@@ -72,7 +94,19 @@ export function DailyThree() {
         <NatureCta
           className="mt-4"
           onClick={() => {
+            unlockPracticeSound({ skipIntro: true });
+            const finishing =
+              chars.every((c) => daily.done.includes(c.id) || isLessonComplete(state, c.id)) &&
+              !daily.done.includes(word.text);
             completeDaily(word.text);
+            playSting("sun");
+            void (async () => {
+              await playHostThenRead("daily-word", `word:${word.text}`);
+              if (finishing) {
+                playSting("win");
+                await playHost("daily-done");
+              }
+            })();
           }}
         >
           {daily.done.includes(word.text) ? "已讀完這個詞" : "我讀完了"}

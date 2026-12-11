@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CHARACTERS } from "@/data/characters";
 import { Pictograph } from "@/components/pictograph/glyphs";
 import { SpeakButton } from "@/components/speak-button";
@@ -8,6 +8,14 @@ import { IslandCat } from "@/components/mascot";
 import { Chip, NatureCta, PageHeader } from "@/components/nature";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/lib/use-progress";
+import {
+  armPracticeIntro,
+  nextEnterHost,
+  playHost,
+  playHostThenRead,
+  playSting,
+  unlockPracticeSound,
+} from "@/lib/practice-sound";
 
 function pickRound(exclude?: string, random = Math.random) {
   const pool = CHARACTERS.filter((c) => c.id !== exclude);
@@ -38,6 +46,13 @@ export function PictographMatch() {
 
   const correct = picked === round.answer.id;
   const done = picked !== null;
+
+  useEffect(() => {
+    if (!ready) return;
+    armPracticeIntro(() => {
+      void playHost(nextEnterHost()).then(() => playHost("match-prompt"));
+    });
+  }, [ready]);
 
   const feedback = useMemo(() => {
     if (!done) return "看圖，選正確的字。";
@@ -73,8 +88,12 @@ export function PictographMatch() {
               type="button"
               disabled={done}
               onClick={() => {
+                unlockPracticeSound({ skipIntro: true });
                 setPicked(opt.id);
-                if (opt.id === round.answer.id) setScore((n) => n + 1);
+                const right = opt.id === round.answer.id;
+                if (right) setScore((n) => n + 1);
+                playSting(right ? "sun" : "peach");
+                void playHostThenRead(right ? "match-yes" : "match-no", `char:${round.answer.id}`);
               }}
               className={cn(
                 "nature-card min-h-11 py-4 font-serif text-4xl text-ink transition duration-200 active:scale-[0.98] md:py-6 md:text-5xl",
@@ -97,6 +116,8 @@ export function PictographMatch() {
             onClick={() => {
               setRound(pickRound(round.answer.id));
               setPicked(null);
+              void playHost("match-prompt");
+              unlockPracticeSound({ skipIntro: true });
             }}
           >
             下一題

@@ -2,7 +2,7 @@
 
 海外／heritage 小孩學**繁體書面語**的識字遊戲，網址 [littleislandcat.com](https://littleislandcat.com)。吉祥物是黃貓**小島貓**。畫面跟 **Little Nature World** 主題：柔和 3D 玩具形、mint／sky／lemon 底、白色圓角卡片、陽光色主按鈕。象形卡通、粵拼、英文、粵語朗讀、米字格寫字。沒有普通話、沒有簡體、沒有帳號。
 
-視覺與互動規範見 [docs/little-nature-world-ui.md](./docs/little-nature-world-ui.md)。之後改 UI 請先讀 `.cursor/skills/little-nature-world/SKILL.md`。
+視覺與互動規範見 [docs/little-nature-world-ui.md](./docs/little-nature-world-ui.md)。練習音樂與配音見 [docs/practice-sound.md](./docs/practice-sound.md)。之後改 UI 請先讀 `.cursor/skills/little-nature-world/SKILL.md`。
 
 ## 小孩怎麼玩
 
@@ -12,7 +12,7 @@
 4. **寫字**：在米字格裡按筆順描寫。
 5. 遊戲：**看圖識字**、**每日三字加一詞**、**字字雙連**。
 
-粵語朗讀用預錄音檔（香港女聲），只在按下「點擊讀音」時播放。沒有音樂、沒有口語主持。沒有檔案時按鈕會顯示「未能播放」，畫面仍顯示粵拼。
+粵語朗讀用預錄音檔（香港女聲）。沒有檔案時按鈕會顯示「未能播放」，畫面仍顯示粵拼。練習頁有草地音樂和小島貓口語；課堂保持安靜。家長頁可關音樂或關貓聲。
 
 進度存在這部裝置的 `localStorage`。家長頁有加法閘門。
 

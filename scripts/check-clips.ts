@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { CHARACTERS } from "../src/data/characters";
 import { allClips, clipFile, spokenWords } from "../src/data/clips";
+import { HOST_LINES, PRACTICE_STINGS } from "../src/data/practice-cues";
 
 const words = spokenWords();
 assert.ok(words.includes("日出"), "sunrise word must be spoken");
@@ -27,4 +28,14 @@ for (const clip of clips) {
 }
 assert.equal(missing.length, 0, `missing audio files:\n${missing.join("\n")}`);
 
-console.log(`ok ${clips.length} clips, ${words.length} spoken words`);
+const practice = [
+  "bed-meadow",
+  ...PRACTICE_STINGS.map((id) => `sting-${id}`),
+  ...Object.keys(HOST_LINES).map((id) => `host-${id}`),
+];
+for (const name of practice) {
+  const file = path.join("public/audio/practice", `${name}.mp3`);
+  assert.ok(existsSync(file), `missing practice audio ${file}`);
+}
+
+console.log(`ok ${clips.length} clips, ${words.length} spoken words, ${practice.length} practice files`);
